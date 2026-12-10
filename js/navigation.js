@@ -201,7 +201,7 @@ function globalNavigation() {
 
             caption: "03 / CREATIVE DEVELOPMENT",
 
-            image: "assets/images/digital-lab/tea-desktop.webp"
+            image: "assets/images/digital-lab/portfolio-desktop.webp"
 
         },
 
