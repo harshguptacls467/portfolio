@@ -1,0 +1,963 @@
+/* =============================================
+   H•G — GLOBAL EDITORIAL NAVIGATION
+============================================= */
+.hg-navbar,
+.hg-menu {
+    --nav-red: #ed101b;
+    --nav-black: #080808;
+    --nav-cream: #e8e4da;
+    font-family: "DM Sans", sans-serif;
+}
+.hg-navbar *,
+.hg-menu * {
+    box-sizing: border-box;
+}
+/* =============================================
+   GLOBAL NAVBAR
+============================================= */
+body > #hgNavbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    margin: 0;
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    background: transparent;
+    color: var(--nav-cream);
+    z-index: 99999;
+    isolation: isolate;
+    visibility: visible;
+    transition: color 0.25s ease;
+}
+#hgNavbar.is-dark {
+    color: var(--nav-black);
+}
+/* =============================================
+   COMMON LINK AND BUTTON STYLES
+============================================= */
+.hg-navbar a,
+.hg-menu a {
+    color: inherit;
+    text-decoration: none;
+}
+.hg-navbar button,
+.hg-menu button {
+    border: none;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+/* =============================================
+   NORMAL NAVIGATION LINKS
+============================================= */
+.hg-nav-link {
+    position: relative;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+}
+.hg-talk {
+    justify-self: end;
+}
+.hg-nav-link.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 5px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    pointer-events: none;
+}
+/* =============================================
+   LOGO
+============================================= */
+.hg-nav-logo {
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        transform 0.45s
+        cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hg-nav-logo span {
+    color: var(--nav-red);
+}
+.hg-navbar.is-dark .hg-nav-logo span {
+    color: currentColor;
+}
+.hg-nav-logo:hover {
+    transform: rotate(-7deg) scale(1.08);
+}
+/* =============================================
+   MENU BUTTON
+============================================= */
+.hg-menu-toggle {
+    position: relative;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 10;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.hg-menu-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 5px;
+    width: 21px;
+    pointer-events: none;
+}
+.hg-menu-icon i {
+    display: block;
+    height: 1.5px;
+    width: 20px;
+    background: currentColor;
+    transition:
+        width 0.35s
+        cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hg-menu-icon i:last-child {
+    width: 13px;
+}
+.hg-menu-toggle:hover .hg-menu-icon i:first-child {
+    width: 13px;
+}
+.hg-menu-toggle:hover .hg-menu-icon i:last-child {
+    width: 20px;
+}
+/* =============================================
+   ROLLING TEXT HOVER
+============================================= */
+.hg-roll-mask {
+    display: inline-block;
+    overflow: hidden;
+    height: 1.3em;
+    line-height: 1.3;
+    vertical-align: middle;
+    pointer-events: none;
+}
+.hg-roll-inner {
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+    transition:
+        transform 0.45s
+        cubic-bezier(0.76, 0, 0.24, 1);
+}
+.hg-roll-inner > span {
+    display: block;
+    height: 1.3em;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.hg-roll-inner > span:last-child {
+    color: var(--nav-red);
+}
+.hg-navbar.is-dark .hg-roll-inner > span:last-child {
+    color: currentColor;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.hg-nav-link:hover .hg-roll-inner,
+.hg-nav-link:focus-visible .hg-roll-inner {
+    transform: translateY(-50%);
+}
+/* =============================================
+   FULLSCREEN MENU — NATIVE DIALOG
+============================================= */
+#hgMenu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: var(--nav-red);
+    color: var(--nav-black);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    z-index: 100001;
+    isolation: isolate;
+}
+#hgMenu:not([open]) {
+    display: none;
+    pointer-events: none;
+}
+#hgMenu[open] {
+    display: block;
+    visibility: visible;
+    pointer-events: auto;
+}
+#hgMenu::backdrop {
+    background: transparent;
+}
+#hgMenu a,
+#hgMenu button {
+    pointer-events: auto;
+    cursor: pointer;
+}
+/* =============================================
+   MENU INNER STRUCTURE
+============================================= */
+.hg-menu-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding: 0 5%;
+}
+.hg-menu-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    height: 80px;
+    flex-shrink: 0;
+}
+.hg-menu-top > span {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+}
+.hg-menu-top .hg-nav-logo span {
+    color: var(--nav-black);
+}
+/* =============================================
+   MENU CLOSE BUTTON
+============================================= */
+.hg-menu-close {
+    position: relative;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 10;
+}
+.hg-menu-close span {
+    font-size: 27px;
+    font-weight: 300;
+    pointer-events: none;
+    transition: transform 0.35s ease;
+}
+.hg-menu-close:hover span {
+    transform: rotate(90deg);
+}
+/* =============================================
+   CHAPTER LAYOUT
+============================================= */
+.hg-menu-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns:
+        10% minmax(0, 1fr) 20%;
+    align-items: center;
+    gap: 2.5%;
+    padding: 35px 0;
+}
+.hg-menu-label {
+    align-self: start;
+    padding-top: 20px;
+    font-size: 13px;
+}
+.hg-chapters {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+.hg-chapter-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    overflow: hidden;
+    padding: 4px 0;
+}
+.hg-chapter-number {
+    font-family: "Caveat", cursive;
+    font-size: clamp(16px, 1.5vw, 24px);
+}
+/* =============================================
+   CHAPTER LINKS
+============================================= */
+.hg-chapter-link {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    font-size: min(6.8vw, 14vh, 130px);
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        color 0.3s ease,
+        opacity 0.4s ease,
+        transform 0.45s
+        cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hg-chapter-link i {
+    display: inline-block;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.35em;
+    font-style: normal;
+    opacity: 0;
+    transform: translate(-12px, 12px);
+    pointer-events: none;
+    transition:
+        opacity 0.3s ease,
+        transform 0.4s
+        cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* =============================================
+   CHAPTER HOVER — FOCUS EFFECT
+============================================= */
+@media (hover: hover) {
+    .hg-chapters:hover .hg-chapter-link {
+        opacity: 0.3;
+    }
+    .hg-chapters .hg-chapter-link:hover {
+        opacity: 1;
+        color: var(--nav-cream);
+        transform: translateX(8px);
+    }
+    .hg-chapter-link:hover i {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+}
+.hg-chapter-link:focus-visible i,
+.hg-chapter-link.is-active i {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+/* =============================================
+   SECONDARY NAVIGATION
+============================================= */
+.hg-menu-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+}
+.hg-side-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+.hg-menu-side > a {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(25px, 3vw, 55px);
+    line-height: 1.05;
+    cursor: pointer;
+    transition:
+        color 0.3s ease,
+        transform 0.35s ease;
+}
+.hg-menu-side > a:hover {
+    color: var(--nav-cream);
+    transform: translateX(6px);
+}
+/* =============================================
+   DYNAMIC PROJECT PREVIEW
+============================================= */
+.hg-menu-preview {
+    position: relative;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 1 / 1.05;
+    overflow: hidden;
+    margin-top: 35px;
+    background: var(--nav-black);
+    color: var(--nav-cream);
+    transform: rotate(-4deg);
+    box-shadow: 12px 18px 35px #08080820;
+    pointer-events: none;
+}
+.hg-menu-preview img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+    pointer-events: none;
+}
+.hg-preview-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10%;
+}
+.hg-preview-fallback > span {
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+.hg-preview-fallback strong {
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    font-size: clamp(23px, 3vw, 48px);
+    line-height: 0.95;
+}
+.hg-preview-caption {
+    margin-top: 14px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+/* =============================================
+   MENU FOOTER
+============================================= */
+.hg-menu-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    min-height: 75px;
+    border-top: 1px solid #08080830;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+.hg-menu-note {
+    font-family: "Caveat", cursive;
+    font-size: 27px;
+    letter-spacing: 0;
+}
+/* =============================================
+   KEYBOARD ACCESSIBILITY
+============================================= */
+.hg-navbar a:focus-visible,
+.hg-navbar button:focus-visible,
+.hg-menu a:focus-visible,
+.hg-menu button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+}
+/* =============================================
+   NAVIGATION CURTAIN
+============================================= */
+.hg-navigation-curtain {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #080808;
+    transform: scaleY(0);
+    transform-origin: bottom center;
+    z-index: 100000;
+    pointer-events: none;
+    will-change: transform;
+}
+/* =============================================
+   DESKTOP — AUTO HIDE NAVBAR
+   SINGLE VISIBILITY CONTROLLER
+============================================= */
+@media (hover: hover) and (pointer: fine) {
+    body > #hgNavbar {
+        transform: translate3d(0, -115%, 0);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+            transform 0.55s
+            cubic-bezier(0.76, 0, 0.24, 1),
+            opacity 0.3s ease,
+            color 0.25s ease;
+        will-change: transform, opacity;
+    }
+    /* Navbar visible state */
+    body > #hgNavbar.is-revealed:not(.is-hidden),
+    body > #hgNavbar:focus-within:not(.is-hidden) {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+    /* Enable only interactive controls */
+    #hgNavbar.is-revealed:not(.is-hidden) a,
+    #hgNavbar.is-revealed:not(.is-hidden) button,
+    #hgNavbar.is-revealed:not(.is-hidden) [data-nav],
+    #hgNavbar:focus-within:not(.is-hidden) a,
+    #hgNavbar:focus-within:not(.is-hidden) button,
+    #hgNavbar:focus-within:not(.is-hidden) [data-nav] {
+        pointer-events: auto;
+        cursor: pointer;
+    }
+    /* Fully disable hidden navbar interactions */
+    body > #hgNavbar:not(.is-revealed):not(:focus-within),
+    body > #hgNavbar:not(.is-revealed):not(:focus-within) * {
+        pointer-events: none;
+    }
+}
+/* =============================================
+   MOBILE AND TOUCH — ALWAYS VISIBLE
+============================================= */
+@media (hover: none), (pointer: coarse) {
+    body > #hgNavbar:not(.is-hidden) {
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+    #hgNavbar:not(.is-hidden) a,
+    #hgNavbar:not(.is-hidden) button,
+    #hgNavbar:not(.is-hidden) [data-nav] {
+        pointer-events: auto;
+    }
+}
+/* =============================================
+   MOBILE RESPONSIVE
+============================================= */
+@media (max-width: 768px) {
+    body > #hgNavbar {
+        height: 58px;
+        padding: 0 5%;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+    .hg-navbar > [data-nav="work"],
+    .hg-desktop-link {
+        display: none;
+    }
+    .hg-navbar > .hg-nav-logo {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        font-size: 26px;
+    }
+    .hg-talk {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: center;
+        white-space: nowrap;
+    }
+    .hg-menu-toggle {
+        grid-column: 3;
+        grid-row: 1;
+    }
+    .hg-menu-top {
+        height: 65px;
+    }
+    .hg-menu-top > span {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+    .hg-menu-content {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 25px;
+    }
+    .hg-menu-label {
+        padding-top: 0;
+        font-size: 11px;
+    }
+    .hg-chapter-link {
+        font-size: 11vw;
+        gap: 5px;
+    }
+    .hg-chapter-row {
+        gap: 10px;
+    }
+    .hg-chapter-number {
+        font-size: 15px;
+    }
+    .hg-menu-side {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+    .hg-side-label {
+        grid-column: 1 / -1;
+        margin-top: 10px;
+        margin-bottom: 0;
+    }
+    .hg-menu-side > a {
+        font-size: 7vw;
+    }
+    .hg-menu-preview,
+    .hg-preview-caption {
+        display: none;
+    }
+    .hg-menu-footer {
+        min-height: 65px;
+        font-size: 8px;
+    }
+    .hg-menu-note {
+        display: none;
+    }
+}
+/* =============================================
+   DIGITAL LAB INTERACTION PROTECTION
+============================================= */
+.digital-lab .lab-machine-overlay,
+.digital-lab .lab-machine-overlay * {
+    pointer-events: none;
+}
+/* =============================================
+   INITIAL LOADER PRIORITY
+============================================= */
+body > #hgNavbar.is-hidden {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+body > #hgNavbar.is-hidden * {
+    pointer-events: none !important;
+}
+/* =============================================
+   DECORATIVE ELEMENTS
+   DO NOT INTERCEPT CLICKS
+============================================= */
+#hgNavbar .hg-roll-mask,
+#hgNavbar .hg-roll-inner,
+#hgNavbar .hg-roll-inner span,
+#hgNavbar .hg-menu-icon,
+#hgNavbar .hg-menu-icon i {
+    pointer-events: none;
+}
+/* =============================================
+   REDUCED MOTION
+============================================= */
+@media (prefers-reduced-motion: reduce) {
+    body > #hgNavbar,
+    .hg-navbar *,
+    .hg-menu * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+/* =========================================
+   EDITORIAL MENU — PREMIUM REDESIGN
+========================================= */
+#hgMenu {
+    background: #ed101b;
+    color: #080808;
+}
+.hg-menu-inner {
+    min-height: 100dvh;
+    padding: 0 4%;
+}
+/* TOP BAR */
+.hg-menu-top {
+    height: 72px;
+    border-bottom: 1px solid #08080835;
+}
+/* MAIN GRID */
+.hg-menu-content {
+    display: grid;
+    grid-template-columns:
+        11% minmax(0, 1fr) 23%;
+    align-items: center;
+    gap: 3%;
+    padding: 24px 0;
+}
+/* EDITORIAL LABEL */
+.hg-menu-label {
+    align-self: start;
+    padding-top: 30px;
+}
+.hg-menu-label > span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    opacity: 0.6;
+}
+.hg-menu-label p {
+    margin-top: 18px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+/* =========================================
+   MAIN CHAPTERS
+========================================= */
+.hg-chapters {
+    gap: 0;
+}
+.hg-chapter-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 1.5vw, 28px);
+    padding: 9px 0;
+    border-bottom: 1px solid #08080830;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+.hg-chapter-row:first-child {
+    border-top: 1px solid #08080830;
+}
+.hg-chapter-number {
+    flex-shrink: 0;
+    width: 30px;
+    font-family: "Caveat", cursive;
+    font-size: clamp(18px, 1.7vw, 28px);
+    transition:
+        color 0.3s ease,
+        transform 0.4s ease;
+}
+.hg-chapter-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 12px;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(
+        38px,
+        min(5.5vw, 10.5vh),
+        110px
+    );
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+    transition:
+        color 0.3s ease,
+        opacity 0.35s ease;
+}
+.hg-chapter-link i {
+    margin-left: auto;
+    margin-right: 10px;
+    font-size: 0.4em;
+    opacity: 0;
+    transform: translate(-15px, 15px);
+    transition:
+        transform 0.4s
+        cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.3s ease;
+}
+/* ACTIVE CHAPTER */
+.hg-chapter-link.is-active i {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+/* =========================================
+   HOVER INTERACTIONS
+========================================= */
+@media (hover: hover) {
+    .hg-chapters:hover .hg-chapter-link {
+        opacity: 0.28;
+    }
+    .hg-chapter-row:hover .hg-chapter-link {
+        opacity: 1;
+        color: #e8e4da;
+        /* Prevent conflict with GSAP */
+        transform: none;
+    }
+    .hg-chapter-row:hover {
+        border-color: #e8e4da80;
+    }
+    .hg-chapter-row:hover .hg-chapter-number {
+        color: #e8e4da;
+        transform: translateX(4px);
+    }
+    .hg-chapter-row:hover .hg-chapter-link i {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+}
+/* =========================================
+   SECONDARY DESTINATIONS
+========================================= */
+.hg-menu-side {
+    align-self: stretch;
+    justify-content: center;
+    gap: 32px;
+}
+.hg-secondary-links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.hg-secondary-links .hg-side-label {
+    margin-bottom: 14px;
+}
+.hg-secondary-links > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 5px 0;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(22px, 2.8vw, 48px);
+    line-height: 1.1;
+    border-bottom: 1px solid #08080830;
+    transition: color 0.3s ease;
+}
+.hg-secondary-links > a span {
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.65em;
+    transition: transform 0.4s ease;
+}
+.hg-secondary-links > a:hover {
+    color: #e8e4da;
+}
+.hg-secondary-links > a:hover span {
+    transform: translate(4px, -4px);
+}
+/* =========================================
+   IMAGE / VIDEO LIVE PREVIEW
+========================================= */
+.hg-preview-wrap {
+    width: 100%;
+}
+.hg-preview-top,
+.hg-preview-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+.hg-preview-top {
+    margin-bottom: 12px;
+}
+.hg-preview-bottom {
+    margin-top: 12px;
+}
+.hg-preview-bottom .hg-preview-caption {
+    margin: 0;
+}
+.hg-preview-bottom > span {
+    font-size: 16px;
+}
+.hg-menu-preview {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 1 / 0.85;
+    margin: 0;
+    overflow: hidden;
+    background: #080808;
+    border: 1px solid #080808;
+    transform: rotate(-3deg);
+    box-shadow: 8px 12px 0 #08080825;
+    isolation: isolate;
+}
+#hgPreviewImage,
+#hgPreviewVideo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+    pointer-events: none;
+}
+#hgPreviewImage[hidden],
+#hgPreviewVideo[hidden] {
+    display: none !important;
+}
+.hg-preview-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8%;
+    color: #e8e4da;
+}
+.hg-preview-fallback strong {
+    font-size: clamp(25px, 3.2vw, 55px);
+    line-height: 0.98;
+}
+/* =========================================
+   FOOTER
+========================================= */
+.hg-menu-footer {
+    min-height: 62px;
+    flex-shrink: 0;
+    border-top: 1px solid #08080835;
+}
+.hg-menu-note {
+    font-size: clamp(20px, 2vw, 32px);
+}
+/* =========================================
+   RESPONSIVE MENU
+========================================= */
+@media (max-width: 900px) {
+    .hg-menu-content {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 24px;
+    }
+    .hg-menu-label {
+        padding: 0;
+    }
+    .hg-menu-label p {
+        margin-top: 8px;
+    }
+    .hg-chapter-link {
+        font-size: clamp(30px, 8.8vw, 70px);
+    }
+    .hg-chapter-row {
+        gap: 8px;
+        padding: 8px 0;
+    }
+    .hg-chapter-number {
+        width: 24px;
+        font-size: 18px;
+    }
+    .hg-menu-side {
+        display: block;
+    }
+    .hg-secondary-links {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .hg-secondary-links .hg-side-label {
+        grid-column: 1 / -1;
+    }
+    .hg-secondary-links > a {
+        font-size: clamp(18px, 5vw, 35px);
+    }
+    .hg-preview-wrap {
+        display: none;
+    }
+    .hg-menu-note {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #hgMenu * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

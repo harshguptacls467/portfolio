@@ -1,0 +1,345 @@
+/* =========================================
+   GHOST CHAPTER INDICATOR
+========================================= */
+
+.hg-chapter-indicator {
+
+    --chapter-active: #ed101b;
+    --chapter-inactive: #999;
+    --chapter-line: #88888845;
+
+    position: fixed;
+
+    top: 50%;
+    right: 20px;
+
+    transform: translate(12px, -50%);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    z-index: 9990;
+
+    background: transparent;
+    border: none;
+
+    font-family: "DM Sans", sans-serif;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+
+        opacity 0.35s ease,
+        transform 0.5s cubic-bezier(.16, 1, .3, 1),
+        visibility 0.35s;
+
+}
+
+
+/* =========================================
+   VISIBLE STATE
+========================================= */
+
+.hg-chapter-indicator.is-visible {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translate(0, -50%);
+
+    pointer-events: auto;
+
+}
+
+
+/* =========================================
+   VERTICAL CONNECTING LINE
+========================================= */
+
+.hg-chapter-indicator::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 12px;
+    bottom: 12px;
+    right: 3px;
+
+    width: 1px;
+
+    background: var(--chapter-line);
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================
+   CHAPTER LINKS
+========================================= */
+
+.hg-chapter-item {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    height: 25px;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+    color: var(--chapter-inactive);
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+}
+
+
+/* CHAPTER NAME */
+
+.hg-chapter-name {
+
+    font-size: 9px;
+
+    font-weight: 500;
+
+    letter-spacing: 1px;
+
+    line-height: 1;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    transition:
+
+        color 0.3s,
+        transform 0.4s cubic-bezier(.16, 1, .3, 1);
+
+}
+
+
+/* CHAPTER NUMBER */
+
+.hg-chapter-count {
+
+    display: inline-block;
+
+    max-width: 0;
+
+    opacity: 0;
+
+    overflow: hidden;
+
+    vertical-align: middle;
+
+    transition:
+
+        max-width 0.4s,
+        opacity 0.3s;
+
+}
+
+
+/* CHAPTER DOT */
+
+.hg-chapter-dot {
+
+    position: relative;
+
+    display: block;
+
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--chapter-inactive);
+
+    transform: scale(0.5);
+
+    transition:
+
+        background 0.3s,
+        transform 0.5s cubic-bezier(.16, 1, .3, 1);
+
+}
+
+
+/* =========================================
+   ACTIVE CHAPTER
+========================================= */
+
+.hg-chapter-item.is-active {
+
+    color: var(--chapter-active);
+
+}
+
+.hg-chapter-item.is-active .hg-chapter-name {
+
+    font-weight: 700;
+
+    transform: translateX(-3px);
+
+}
+
+.hg-chapter-item.is-active .hg-chapter-count {
+
+    max-width: 35px;
+
+    opacity: 1;
+
+}
+
+.hg-chapter-item.is-active .hg-chapter-dot {
+
+    background: var(--chapter-active);
+
+    transform: scale(1.2);
+
+}
+
+
+/* =========================================
+   HOVER INTERACTION
+========================================= */
+
+.hg-chapter-item:hover {
+
+    color: var(--chapter-active);
+
+}
+
+.hg-chapter-item:hover .hg-chapter-name {
+
+    transform: translateX(-7px);
+
+}
+
+.hg-chapter-item:hover .hg-chapter-dot {
+
+    transform: scale(1.2);
+
+}
+
+.hg-chapter-item:focus-visible {
+
+    outline: 1px solid currentColor;
+
+    outline-offset: 4px;
+
+}
+
+
+/* =========================================
+   ADAPTIVE COLOR THEMES
+========================================= */
+
+/* Red or light backgrounds */
+
+.hg-chapter-indicator.is-dark-theme {
+
+    --chapter-active: #080808;
+
+    --chapter-inactive: #080808a0;
+
+    --chapter-line: #08080830;
+
+}
+
+
+/* =========================================
+   FORCE HIDE DURING OVERLAYS
+========================================= */
+
+.hg-chapter-indicator.is-blocked {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================
+   SMALL DESKTOP
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .hg-chapter-indicator {
+
+        right: 12px;
+
+    }
+
+    .hg-chapter-name {
+
+        font-size: 8px;
+
+        letter-spacing: 0.5px;
+
+    }
+
+    .hg-chapter-item {
+
+        height: 22px;
+
+        gap: 7px;
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE — COMPLETELY HIDDEN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .hg-chapter-indicator {
+
+        display: none !important;
+
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hg-chapter-indicator,
+    .hg-chapter-indicator * {
+
+        transition: none !important;
+
+    }
+
+}

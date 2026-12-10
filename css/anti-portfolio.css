@@ -1,0 +1,824 @@
+/* ==========================================
+   THE ANTI-PORTFOLIO
+========================================== */
+
+.anti-portfolio {
+
+    --anti-red: #ed101b;
+    --anti-black: #080808;
+    --anti-white: #f5f5f5;
+
+    position: relative;
+
+    width: 100%;
+
+    background: var(--anti-red);
+
+    color: var(--anti-black);
+
+    font-family: "DM Sans", sans-serif;
+
+}
+
+.anti-portfolio * {
+
+    box-sizing: border-box;
+
+}
+
+.anti-stage {
+
+    position: relative;
+
+    width: 100%;
+    height: 100svh;
+
+    overflow: hidden;
+
+    background: var(--anti-red);
+
+    isolation: isolate;
+
+    perspective: 1600px;
+
+}
+
+
+/* ==========================================
+   BACKGROUND GRID
+========================================== */
+
+.anti-grid {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+
+        linear-gradient(
+            #08080809 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            #08080809 1px,
+            transparent 1px
+        );
+
+    background-size: 85px 85px;
+
+    pointer-events: none;
+
+    z-index: 4;
+
+}
+
+
+/* ==========================================
+   EDITORIAL LABELS
+========================================== */
+
+.anti-top,
+.anti-bottom {
+
+    position: absolute;
+
+    left: 5%;
+    right: 5%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    letter-spacing: 2px;
+
+    color: #fff;
+
+    mix-blend-mode: difference;
+
+    z-index: 30;
+
+}
+
+.anti-top {
+
+    top: 4%;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #ffffff40;
+
+}
+
+.anti-bottom {
+
+    bottom: 5%;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #ffffff40;
+
+}
+
+.anti-counter {
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+.anti-scroll {
+
+    text-align: right;
+
+}
+
+
+/* ==========================================
+   SHARED SCENE STYLES
+========================================== */
+
+.anti-scene {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 7% 5%;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    transform-origin: center;
+
+    backface-visibility: hidden;
+
+    visibility: hidden;
+
+    opacity: 0;
+
+}
+
+.anti-final {
+
+    visibility: visible;
+
+    opacity: 1;
+
+}
+
+.anti-line {
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 0.035em 0;
+
+}
+
+.anti-line h2 {
+
+    margin: 0;
+
+    font-family: "Anton", sans-serif;
+
+    font-weight: 400;
+
+    font-size: min(12vw, 19vh, 220px);
+
+    line-height: 0.94;
+
+    letter-spacing: -0.035em;
+
+    white-space: nowrap;
+
+}
+
+.anti-word {
+
+    display: inline-block;
+
+    transform-origin: center bottom;
+
+    white-space: nowrap;
+
+}
+
+.anti-eyebrow {
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 3vh;
+
+}
+
+.anti-handwriting {
+
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(24px, 3vw, 48px);
+
+    line-height: 1.1;
+
+    margin: 3vh 0 0;
+
+    transform: rotate(-3deg);
+
+}
+
+
+/* ==========================================
+   SCENE 01 — THE FAKE INTRO
+========================================== */
+
+.anti-fake {
+
+    background: var(--anti-red);
+
+    color: var(--anti-black);
+
+    z-index: 5;
+
+}
+
+.anti-fake .anti-line h2 {
+
+    font-size: min(10vw, 18vh, 185px);
+
+}
+
+.anti-strike {
+
+    position: absolute;
+
+    left: 12%;
+    right: 12%;
+
+    top: 50%;
+
+    height: 9px;
+
+    background: var(--anti-white);
+
+    transform: rotate(-8deg) scaleX(0);
+
+    transform-origin: left center;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+}
+
+
+/* ==========================================
+   SCENE 02 — INTERRUPTION
+========================================== */
+
+.anti-interrupt {
+
+    background: var(--anti-black);
+
+    color: var(--anti-white);
+
+    z-index: 6;
+
+}
+
+.anti-interrupt h2 {
+
+    font-size: min(16vw, 28vh, 260px);
+
+}
+
+.anti-interrupt h2 span:not(.anti-word) {
+
+    color: var(--anti-red);
+
+}
+
+.anti-interrupt p {
+
+    margin-top: 25px;
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    color: #888;
+
+}
+
+
+/* ==========================================
+   SCENE 03 — LET THE WORK SPEAK
+========================================== */
+
+.anti-manifesto {
+
+    background: var(--anti-black);
+
+    color: var(--anti-white);
+
+    z-index: 7;
+
+}
+
+.anti-manifesto .anti-line h2 {
+
+    font-size: min(15vw, 22vh, 250px);
+
+}
+
+.anti-manifesto .anti-accent {
+
+    color: var(--anti-red);
+
+}
+
+.anti-star {
+
+    position: absolute;
+
+    right: 7%;
+
+    bottom: 18%;
+
+    font-size: min(12vw, 20vh);
+
+    color: var(--anti-red);
+
+    line-height: 1;
+
+}
+
+
+/* ==========================================
+   SCENE 04 — FINAL COMPOSITION
+========================================== */
+
+.anti-final {
+
+    background: var(--anti-red);
+
+    color: var(--anti-black);
+
+    z-index: 8;
+
+}
+
+.anti-final .anti-line h2 {
+
+    font-size: min(19vw, 29vh, 320px);
+
+    line-height: 0.92;
+
+}
+
+.anti-final h2 span:not(.anti-word) {
+
+    color: var(--anti-white);
+
+}
+
+
+/* ==========================================
+   CINEMATIC FRAME
+========================================== */
+
+.anti-frame {
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    height: 16%;
+
+    background: var(--anti-black);
+
+    pointer-events: none;
+
+    transform: scaleY(0);
+
+    z-index: 20;
+
+}
+
+.anti-frame-top {
+
+    top: 0;
+
+    transform-origin: top center;
+
+}
+
+.anti-frame-bottom {
+
+    bottom: 0;
+
+    transform-origin: bottom center;
+
+}
+
+
+/* ==========================================
+   CINEMATIC WIPE
+========================================== */
+
+.anti-wipe {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: var(--anti-black);
+
+    transform: scaleY(0);
+
+    transform-origin: bottom;
+
+    pointer-events: none;
+
+    z-index: 25;
+
+}
+
+
+/* ==========================================
+   PROGRESS BAR
+========================================== */
+
+.anti-progress {
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    background: #ffffff25;
+
+    z-index: 35;
+
+}
+
+.anti-progress-fill {
+
+    width: 100%;
+    height: 100%;
+
+    background: #fff;
+
+    transform: scaleX(0);
+
+    transform-origin: left center;
+
+    mix-blend-mode: difference;
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .anti-scene {
+
+        padding: 15% 5%;
+
+    }
+
+    .anti-top,
+    .anti-bottom {
+
+        font-size: 8px;
+
+        letter-spacing: 1px;
+
+        gap: 10px;
+
+    }
+
+    .anti-bottom > span:first-child {
+
+        display: none;
+
+    }
+
+    .anti-eyebrow {
+
+        font-size: 8px;
+
+        letter-spacing: 2px;
+
+    }
+
+    .anti-fake .anti-line h2 {
+
+        font-size: 13vw;
+
+    }
+
+    .anti-interrupt h2 {
+
+        font-size: 17vw;
+
+    }
+
+    .anti-manifesto .anti-line h2 {
+
+        font-size: 24vw;
+
+    }
+
+    .anti-final .anti-line h2 {
+
+        font-size: 21vw;
+
+    }
+
+    .anti-handwriting {
+
+        font-size: 26px;
+
+    }
+
+    .anti-star {
+
+        font-size: 60px;
+
+    }
+
+    .anti-strike {
+
+        height: 5px;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .anti-fake,
+    .anti-interrupt,
+    .anti-manifesto,
+    .anti-frame,
+    .anti-wipe {
+
+        display: none;
+
+    }
+
+    .anti-final {
+
+        opacity: 1;
+
+        visibility: visible;
+
+        transform: none;
+
+    }
+
+}
+/* ANTI-PORTFOLIO TO RADIAL GALLERY */
+
+.anti-gallery-transition {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background: #080808;
+
+    z-index: 99999;
+
+    pointer-events: none;
+
+    transform: scaleY(0);
+
+    will-change: transform;
+
+}
+/* =========================================
+   ANTI-PORTFOLIO — VISUAL FIXES
+========================================= */
+
+.anti-progress {
+    display: none;
+}
+
+.anti-portfolio {
+    border: none;
+    outline: none;
+    margin-bottom: 0;
+}
+
+.anti-stage {
+    border: none;
+    outline: none;
+}
+
+/* Remove unwanted cyan text */
+
+.anti-top,
+.anti-bottom {
+    mix-blend-mode: normal;
+    color: #080808;
+    border-color: rgba(8, 8, 8, 0.2);
+}
+
+.os-motion-wrapper,
+.anti-stage {
+    backface-visibility: hidden;
+}
+.gallery-transition-inner {
+
+    display: block;
+
+    transform-origin: center center;
+
+    backface-visibility: hidden;
+
+}
+
+.anti-final .anti-line {
+
+    transform-origin: center bottom;
+
+}
+
+.anti-portfolio + #work {
+
+    margin-top: 0;
+
+    border-top: none;
+
+    outline: none;
+
+}
+/* =========================================
+   INDEPENDENT TYPOGRAPHY MOTION LAYERS
+========================================= */
+
+.anti-scroll-in {
+
+    display: block;
+
+    width: 100%;
+
+    transform-origin: center bottom;
+
+    backface-visibility: hidden;
+
+}
+
+.anti-final .anti-line {
+
+    transform-origin: center bottom;
+
+    backface-visibility: hidden;
+
+    overflow: hidden;
+
+}
+
+.anti-progress {
+
+    display: none !important;
+
+}
+
+.anti-top,
+.anti-bottom {
+
+    mix-blend-mode: normal;
+
+    color: #080808;
+
+}
+
+.anti-interrupt,
+.anti-manifesto {
+
+    isolation: isolate;
+
+}
+
+.anti-portfolio,
+.anti-stage {
+
+    border: none;
+
+    outline: none;
+
+}
+
+.anti-portfolio + #work {
+
+    margin-top: 0;
+
+    border-top: none;
+
+}
+/* =========================================
+   INDEPENDENT RADIAL GALLERY
+========================================= */
+
+.work-track {
+
+    --work-travel: 0px;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: none;
+
+    outline: none;
+
+}
+
+.work-track .next-section {
+
+    margin-top: 0;
+
+    border: none;
+
+    outline: none;
+
+}
+
+.anti-portfolio {
+
+    margin-bottom: 0;
+
+    border: none;
+
+}
+
+.anti-progress {
+
+    display: none !important;
+
+}
+
+.anti-gallery-transition {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: #080808;
+
+    z-index: 99999;
+
+    pointer-events: none;
+
+    transform: scaleY(0);
+
+    will-change: transform;
+
+}
+
+.anti-scroll-in {
+
+    display: block;
+
+    transform-origin: center bottom;
+
+}

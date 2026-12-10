@@ -1,0 +1,916 @@
+
+/* ============================================
+   THE MOTION MULTIVERSE
+   DIAGONAL VIDEO EXHIBITION — FIXED
+============================================ */
+.motion-lab {
+    --ml-red: #ed101b;
+    --ml-cream: #e8e4da;
+    --ml-black: #080808;
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    background: var(--ml-black);
+    color: var(--ml-cream);
+    font-family: 'DM Sans', sans-serif;
+}
+.motion-lab * {
+    box-sizing: border-box;
+}
+/* ============================================
+   MAIN STAGE
+============================================ */
+.motion-lab .ml-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    padding: 70px 4vw 25px;
+    gap: 14px;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 75% 50%,
+            #210b0e 0%,
+            #080808 65%
+        );
+}
+.motion-lab .ml-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#ffffff06 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+    background-size: 42px 42px;
+    pointer-events: none;
+}
+/* ============================================
+   TOP AND BOTTOM EDITORIAL BARS
+============================================ */
+.motion-lab .ml-top,
+.motion-lab .ml-bottom {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 16px;
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    z-index: 3;
+}
+.motion-lab .ml-top {
+    border-bottom: 1px solid #ffffff28;
+    padding-bottom: 12px;
+}
+.motion-lab .ml-live {
+    color: var(--ml-red);
+}
+/* ============================================
+   TYPOGRAPHY — INDEPENDENT RESERVED AREA
+============================================ */
+.motion-lab .ml-title {
+    position: relative;
+    inset: auto;
+    flex: 0 0 auto;
+    width: 100%;
+    margin: 0;
+    font-family: Anton, sans-serif;
+    font-size: clamp(42px, min(6vw, 10svh), 100px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -.035em;
+    color: var(--ml-cream);
+    overflow: hidden;
+    pointer-events: none;
+}
+.motion-lab .ml-title em {
+    font-style: normal;
+    color: var(--ml-red);
+}
+.motion-lab .ml-text-line {
+    display: block;
+    overflow: hidden;
+}
+.motion-lab .ml-text-inner {
+    display: block;
+    will-change: transform, opacity;
+}
+.motion-lab .ml-sub {
+    position: relative;
+    flex: 0 0 auto;
+    margin: 0;
+    font-size: 12px;
+    color: #bcb8b0;
+    letter-spacing: .06em;
+    overflow: hidden;
+}
+/* ============================================
+   INDEPENDENT VIDEO VIEWPORT
+============================================ */
+.motion-lab .ml-window {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    isolation: isolate;
+    contain: paint;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #ed101b #171717;
+    scroll-snap-type: x mandatory;
+}
+/* ============================================
+   HORIZONTAL VIDEO TRACK
+============================================ */
+.motion-lab .ml-track {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    flex: 0 0 auto;
+    width: max-content;
+    gap: clamp(16px, 1.7vw, 30px);
+    padding: 28px 4px 65px;
+    transform-origin: center center;
+    will-change: transform;
+}
+/* Flatten previous masonry columns */
+.motion-lab .ml-column {
+    display: contents;
+}
+/* ============================================
+   VIDEO CARDS
+============================================ */
+.motion-lab .ml-card,
+.motion-lab .ml-card.ml-tall {
+    position: relative;
+    display: block;
+    flex: 0 0 clamp(180px, 20vw, 340px);
+    width: clamp(180px, 20vw, 340px);
+    height: clamp(230px, 39svh, 400px);
+    min-height: 0;
+    aspect-ratio: auto;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #ffffff18;
+    border-radius: 10px;
+    background: #171717;
+    color: var(--ml-cream);
+    text-align: left;
+    cursor: pointer;
+    will-change: transform;
+}
+/* ============================================
+   DIAGONAL STAGGERED POSITIONS
+============================================ */
+.motion-lab .ml-column .ml-card:first-child {
+    margin-top: 0;
+}
+.motion-lab .ml-column .ml-card:nth-child(2) {
+    margin-top: clamp(30px, 6svh, 65px);
+}
+/* ============================================
+   VIDEO CONTENT
+============================================ */
+.motion-lab .ml-card video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            140deg,
+            #312325,
+            #131313
+        );
+    transition:
+        transform .65s cubic-bezier(.22, 1, .36, 1),
+        filter .35s ease;
+}
+.motion-lab .ml-card:hover video {
+    transform: scale(1.06);
+    filter: brightness(1.08);
+}
+.motion-lab .ml-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            180deg,
+            #0005,
+            transparent 25%,
+            transparent 55%,
+            #000b
+        );
+    pointer-events: none;
+}
+/* ============================================
+   VIDEO METADATA
+============================================ */
+.motion-lab .ml-index,
+.motion-lab .ml-label,
+.motion-lab .ml-open {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+}
+.motion-lab .ml-index {
+    top: 12px;
+    left: 12px;
+    font-size: 10px;
+    letter-spacing: .15em;
+    color: #fff;
+}
+.motion-lab .ml-label {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    font-size: clamp(10px, 1vw, 14px);
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #fff;
+}
+/* ============================================
+   EXPAND VIDEO BUTTON
+============================================ */
+.motion-lab .ml-open {
+    top: 14px;
+    right: 14px;
+    bottom: auto;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #ffffff40;
+    border-radius: 50%;
+    background: #080808;
+    color: #e8e4da;
+    font-size: 23px;
+    transition:
+        background .3s ease,
+        transform .3s ease;
+}
+.motion-lab .ml-card:hover .ml-open {
+    background: var(--ml-red);
+    transform: rotate(10deg);
+}
+.motion-lab .ml-card:hover {
+    border-color: #ffffff60;
+}
+.motion-lab .ml-card:focus-visible {
+    outline: 2px solid var(--ml-red);
+    outline-offset: 2px;
+}
+/* ============================================
+   MISSING VIDEO FALLBACK
+============================================ */
+.motion-lab .ml-card[data-failed="true"] video {
+    opacity: 0;
+}
+.motion-lab .ml-card[data-failed="true"]::before {
+    content: "VIDEO NOT AVAILABLE";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    letter-spacing: .12em;
+    color: #999;
+}
+/* ============================================
+   DESKTOP GSAP PINNED STATE
+============================================ */
+.motion-lab .ml-stage.is-kinetic {
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    padding-top: clamp(65px, 9svh, 95px);
+    padding-bottom: 24px;
+}
+/* Separate heading from video track */
+.motion-lab .is-kinetic .ml-title {
+    flex: 0 0 auto;
+    font-size: clamp(42px, min(6vw, 10svh), 100px);
+    margin: 0;
+}
+.motion-lab .is-kinetic .ml-sub {
+    flex-shrink: 0;
+    margin: 0;
+}
+/* Videos remain inside this area */
+.motion-lab .is-kinetic .ml-window {
+    display: flex;
+    align-items: center;
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    scroll-snap-type: none;
+}
+.motion-lab .is-kinetic .ml-track {
+    display: flex;
+    flex: 0 0 auto;
+    width: max-content;
+    height: 100%;
+    align-items: flex-start;
+    gap: clamp(16px, 1.7vw, 30px);
+    padding: 28px 4px 35px;
+}
+/* Do not restore old masonry layout */
+.motion-lab .is-kinetic .ml-column {
+    display: contents;
+}
+.motion-lab .is-kinetic .ml-card,
+.motion-lab .is-kinetic .ml-card.ml-tall {
+    flex: 0 0 clamp(180px, 20vw, 340px);
+    width: clamp(180px, 20vw, 340px);
+    height: min(76%, 400px);
+    min-height: 0;
+    aspect-ratio: auto;
+}
+/* ============================================
+   BOTTOM BAR
+============================================ */
+.motion-lab .ml-bottom {
+    min-height: 24px;
+    margin-top: 0;
+    padding-top: 10px;
+    border-top: 1px solid #ffffff20;
+}
+.motion-lab .ml-progress {
+    flex: 1;
+    max-width: 200px;
+    height: 2px;
+    background: #ffffff25;
+    overflow: hidden;
+}
+.motion-lab .ml-progress i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--ml-red);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+.motion-lab .ml-preview-toggle {
+    border: 1px solid #ffffff44;
+    background: #080808;
+    color: var(--ml-cream);
+    padding: 8px 12px;
+    font: inherit;
+    letter-spacing: .08em;
+    cursor: pointer;
+    transition:
+        background .3s,
+        color .3s;
+}
+.motion-lab .ml-preview-toggle:hover {
+    background: var(--ml-cream);
+    color: var(--ml-black);
+}
+/* ============================================
+   EXIT — TRANSITION TO CREATOR STORY
+============================================ */
+.motion-lab .ml-exit {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    padding: clamp(45px, 7vw, 110px) 5%;
+    background: var(--ml-red);
+    color: var(--ml-black);
+}
+.motion-lab .ml-exit h3 {
+    font: 400 clamp(32px, 6vw, 100px)/.96 Anton, sans-serif;
+    margin: 0;
+    letter-spacing: -.025em;
+}
+.motion-lab .ml-exit span {
+    max-width: 220px;
+    font-size: 11px;
+    line-height: 1.7;
+    letter-spacing: .1em;
+}
+/* ============================================
+   CINEMATIC VIDEO PLAYER
+============================================ */
+.motion-lab .ml-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(1080px, 94vw);
+    max-width: none;
+    max-height: 92dvh;
+    margin: auto;
+    padding: 16px;
+    border: 1px solid #ffffff40;
+    border-radius: 8px;
+    background: #101010;
+    color: var(--ml-cream);
+    overflow: auto;
+    z-index: 99999;
+}
+.motion-lab .ml-dialog:not([open]) {
+    display: none;
+}
+.motion-lab .ml-dialog::backdrop {
+    background: #000d;
+    backdrop-filter: blur(12px);
+}
+.motion-lab .ml-dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.motion-lab .ml-dialog-title {
+    margin: 0;
+    font: 400 clamp(20px, 3vw, 40px)/1 Anton, sans-serif;
+    text-transform: uppercase;
+}
+.motion-lab .ml-dialog button {
+    padding: 10px 16px;
+    border: 1px solid #ffffff44;
+    background: #080808;
+    color: var(--ml-cream);
+    font: inherit;
+    cursor: pointer;
+}
+.motion-lab .ml-dialog button:hover {
+    background: var(--ml-red);
+    color: #080808;
+}
+.motion-lab .ml-dialog video {
+    display: block;
+    width: 100%;
+    height: min(65vh, 620px);
+    object-fit: contain;
+    background: #000;
+}
+.motion-lab .ml-dialog-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 12px;
+}
+.motion-lab .ml-player-status {
+    font-size: 12px;
+    color: #aaa;
+}
+/* ============================================
+   TABLET AND MOBILE
+============================================ */
+@media (max-width: 900px) {
+    .motion-lab .ml-stage {
+        height: auto;
+        min-height: 0;
+        padding: 65px 5% 30px;
+        gap: 18px;
+    }
+    .motion-lab .ml-title {
+        font-size: clamp(42px, 10vw, 80px);
+    }
+    .motion-lab .ml-sub {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+    .motion-lab .ml-window {
+        flex: none;
+        width: 100%;
+        height: auto;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        touch-action: pan-x pan-y pinch-zoom;
+    }
+    .motion-lab .ml-track {
+        width: max-content;
+        height: auto;
+        padding: 10px 4px 45px;
+        gap: 16px;
+    }
+    .motion-lab .ml-card,
+    .motion-lab .ml-card.ml-tall {
+        flex: 0 0 clamp(160px, 58vw, 300px);
+        width: clamp(160px, 58vw, 300px);
+        height: clamp(220px, 72vw, 380px);
+        scroll-snap-align: center;
+    }
+    .motion-lab .ml-column .ml-card:nth-child(2) {
+        margin-top: 30px;
+    }
+    .motion-lab .ml-top,
+    .motion-lab .ml-bottom {
+        font-size: 9px;
+        letter-spacing: .06em;
+    }
+    .motion-lab .ml-bottom {
+        flex-wrap: wrap;
+    }
+    .motion-lab .ml-progress {
+        display: none;
+    }
+    .motion-lab .ml-exit {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* ============================================
+   SMALL MOBILE SCREENS
+============================================ */
+@media (max-width: 480px) {
+    .motion-lab .ml-title {
+        font-size: clamp(32px, 10vw, 48px);
+    }
+    .motion-lab .ml-open {
+        top: 10px;
+        right: 10px;
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+    .motion-lab .ml-index {
+        top: 10px;
+        left: 10px;
+        font-size: 8px;
+    }
+    .motion-lab .ml-label {
+        left: 10px;
+        bottom: 10px;
+        font-size: 10px;
+    }
+    .motion-lab .ml-dialog {
+        padding: 10px;
+    }
+    .motion-lab .ml-dialog video {
+        height: 55vh;
+    }
+}
+/* ============================================
+   REDUCED MOTION ACCESSIBILITY
+============================================ */
+@media (prefers-reduced-motion: reduce) {
+    .motion-lab * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+    .motion-lab .ml-track,
+    .motion-lab .ml-card,
+    .motion-lab .ml-text-inner {
+        will-change: auto;
+    }
+}
+/* =========================================
+   PINNED DIAGONAL EXHIBITION
+========================================= */
+.motion-lab .ml-stage.is-kinetic {
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 65px 4vw 25px;
+    overflow: hidden;
+    gap: 14px;
+}
+/* Heading remains separate */
+.motion-lab .is-kinetic .ml-title {
+    position: relative;
+    flex-shrink: 0;
+    margin: 0;
+    font-size: clamp(42px, 6vw, 90px);
+    overflow: hidden;
+}
+.motion-lab .is-kinetic .ml-sub {
+    flex-shrink: 0;
+}
+/* Clipped video area */
+.motion-lab .is-kinetic .ml-window {
+    position: relative;
+    display: block;
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    isolation: isolate;
+    contain: paint;
+    scroll-snap-type: none;
+    scrollbar-width: none;
+}
+.motion-lab .is-kinetic .ml-window::-webkit-scrollbar {
+    display: none;
+}
+/* Horizontal track */
+.motion-lab .is-kinetic .ml-track {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    width: max-content;
+    height: 100%;
+    gap: clamp(18px, 2vw, 32px);
+    padding: 24px 6px;
+    transform-origin: left center;
+    will-change: transform;
+}
+.motion-lab .is-kinetic .ml-column {
+    display: contents;
+}
+/* Smaller video frames */
+.motion-lab .is-kinetic .ml-card,
+.motion-lab .is-kinetic .ml-card.ml-tall {
+    flex: 0 0 clamp(180px, 19vw, 300px);
+    width: clamp(180px, 19vw, 300px);
+    height: min(65%, 370px);
+    min-height: 0;
+    aspect-ratio: auto;
+    margin: 0;
+    border-radius: 8px;
+    will-change: transform;
+}
+/* Remove previous staggered margins */
+.motion-lab .is-kinetic .ml-column
+.ml-card:nth-child(2) {
+    margin-top: 0;
+}
+/* ========================================
+   DIGITAL LAB EXIT — FULL SCREEN
+======================================== */
+.lab-exit {
+    position: relative;
+    min-height: 100vh;
+    background: #ed101b;
+    color: #080808;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 6vw;
+}
+.lab-exit-inner {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    text-align: center;
+}
+.lab-exit-line-wrap {
+    overflow: hidden;
+}
+.lab-exit-line {
+    margin: 0;
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 7vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    max-width: 16ch;
+}
+.lab-exit-subline {
+    margin: 0;
+    font-family: "DM Sans", sans-serif;
+    font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+@media (max-width: 768px) {
+    .lab-exit {
+        padding: 10vw 7vw;
+    }
+    .lab-exit-inner {
+        gap: 1.25rem;
+    }
+    .lab-exit-line {
+        font-size: clamp(2.3rem, 12vw, 4.6rem);
+        max-width: 11ch;
+    }
+    .lab-exit-subline {
+        font-size: 0.85rem;
+        letter-spacing: 0.18em;
+    }
+}
+.motion-lab .ml-exit {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6vw;
+    background: #ed101b;
+    color: #080808;
+    overflow: hidden;
+}
+.motion-lab .ml-exit-inner {
+    width: 100%;
+    text-align: center;
+}
+.motion-lab .ml-exit-line-wrap {
+    overflow: hidden;
+}
+.motion-lab .ml-exit-line {
+    font-family: Anton, sans-serif;
+    font-size: clamp(36px, 8vw, 150px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin: 0;
+}
+.motion-lab .ml-exit-subline {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(11px, 1vw, 16px);
+    letter-spacing: 0.2em;
+    margin: 35px 0 0;
+}
+/* ============================================
+   MOTION LAB — FULLSCREEN VIDEO TAKEOVER
+============================================ */
+@media (min-width: 901px) {
+    .motion-lab .ml-stage.is-kinetic {
+        position: relative;
+        height: 100vh;
+        height: 100svh;
+        padding: 0;
+        overflow: hidden;
+        background: #080808;
+        isolation: isolate;
+    }
+    /* =====================================
+       CINEMATIC INTRODUCTION
+    ===================================== */
+    .motion-lab .is-kinetic .ml-title {
+        position: absolute;
+        top: 50%;
+        left: 6%;
+        width: 88%;
+        transform: translateY(-50%);
+        font-size: clamp(80px, 12vw, 220px);
+        line-height: .92;
+        margin: 0;
+        z-index: 2;
+        pointer-events: none;
+    }
+    .motion-lab .is-kinetic .ml-sub {
+        position: absolute;
+        bottom: 12%;
+        left: 6%;
+        z-index: 2;
+        font-size: 14px;
+    }
+    .motion-lab .is-kinetic .ml-top {
+        position: absolute;
+        top: 8%;
+        left: 4%;
+        right: 4%;
+        z-index: 3;
+    }
+    /* =====================================
+       FULLSCREEN VIDEO VIEWPORT
+    ===================================== */
+    .motion-lab .is-kinetic .ml-window {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        isolation: isolate;
+        contain: paint;
+        z-index: 5;
+        scrollbar-width: none;
+    }
+    .motion-lab .is-kinetic
+    .ml-window::-webkit-scrollbar {
+        display: none;
+    }
+    /* =====================================
+       FULLSCREEN BLUR LAYER
+    ===================================== */
+    .motion-lab .is-kinetic
+    .ml-window::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, .55);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        z-index: 0;
+        pointer-events: none;
+    }
+    /* =====================================
+       VIDEO TRACK
+    ===================================== */
+    .motion-lab .is-kinetic .ml-track {
+        position: relative;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        width: max-content;
+        height: auto;
+        gap: clamp(20px, 1.7vw, 36px);
+        padding: 8vh 2vw 12vh;
+        z-index: 2;
+        will-change: transform;
+    }
+    .motion-lab .is-kinetic .ml-column {
+        display: contents;
+    }
+    /* =====================================
+       LARGE PORTRAIT VIDEO FRAMES
+    ===================================== */
+    .motion-lab .is-kinetic .ml-card,
+    .motion-lab .is-kinetic .ml-card.ml-tall {
+        flex: 0 0 clamp(230px, 24vw, 480px);
+        width: clamp(230px, 24vw, 480px);
+        height: clamp(300px, 69svh, 740px);
+        max-height: none;
+        aspect-ratio: auto;
+        margin: 0;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #ffffff18;
+        background: #141414;
+        will-change: transform;
+    }
+    /* Staggered arrangement */
+    .motion-lab .is-kinetic
+    .ml-column .ml-card:nth-child(2) {
+        margin-top: 7svh;
+    }
+    /* Full bleed video */
+    .motion-lab .is-kinetic .ml-card video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    /* =====================================
+       MINIMAL VIDEO OVERLAYS
+    ===================================== */
+    .motion-lab .is-kinetic .ml-label,
+    .motion-lab .is-kinetic .ml-index {
+        opacity: 0;
+        transition: opacity .35s ease;
+    }
+    .motion-lab .is-kinetic .ml-card:hover .ml-label,
+    .motion-lab .is-kinetic .ml-card:hover .ml-index,
+    .motion-lab .is-kinetic .ml-card:focus-visible .ml-label,
+    .motion-lab .is-kinetic .ml-card:focus-visible .ml-index {
+        opacity: 1;
+    }
+    .motion-lab .is-kinetic .ml-card::after {
+        opacity: 0;
+        transition: opacity .35s ease;
+    }
+    .motion-lab .is-kinetic .ml-card:hover::after {
+        opacity: 1;
+    }
+    /* Open video icon */
+    .motion-lab .is-kinetic .ml-open {
+        top: 18px;
+        right: 18px;
+        width: 54px;
+        height: 54px;
+        font-size: 28px;
+        background: #080808;
+        border-radius: 50%;
+    }
+    /* =====================================
+       FLOATING BOTTOM CONTROLS
+    ===================================== */
+    .motion-lab .is-kinetic .ml-bottom {
+        position: absolute;
+        bottom: 2%;
+        left: 4%;
+        right: 4%;
+        z-index: 10;
+        border: 0;
+        padding: 0;
+    }
+}

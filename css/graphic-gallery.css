@@ -1,0 +1,379 @@
+/* GRAPHIC GALLERY — extracted from original style.css, source order preserved. */
+
+/* Original line 507 */
+.next-section {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    width: 100%;
+    background: #ed101b;
+    overflow: hidden;
+    color: #080808;
+}
+
+/* Original line 520 */
+.gallery-heading {
+    position: absolute;
+    top: 4%;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Original line 536 */
+.gallery-heading h2 {
+    text-align: center;
+}
+
+/* Original line 540 */
+.gallery-heading p {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: #fff;
+    text-align: center;
+}
+
+/* Original line 550 */
+.radial-gallery {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+    overscroll-behavior: contain;
+    perspective: 1200px;
+}
+
+/* Original line 560 */
+.radial-gallery:active {
+    cursor: grabbing;
+}
+
+/* Original line 566 */
+.card-wheel {
+    position: absolute;
+    width: 0;
+    height: 0;
+    left: 50%;
+    top: 108%;
+    will-change: transform;
+}
+
+/* Original line 577 */
+.graphic-card {
+    position: absolute;
+
+    width: clamp(170px, 22vw, 310px);
+    aspect-ratio: 2 / 3;
+
+    left: 0;
+    top: 0;
+
+    border-radius: 20px;
+    background: #111;
+    box-shadow: 8px 12px 0 #00000020;
+
+    will-change: transform, opacity;
+    transform-origin: center center;
+    backface-visibility: hidden;
+}
+
+/* Original line 595 */
+.graphic-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+
+    user-select: none;
+    -webkit-user-drag: none;
+
+    transition: transform 0.4s ease;
+}
+
+/* Original line 608 */
+.graphic-card:hover {
+    z-index: 20;
+}
+
+/* Original line 612 */
+.graphic-card:hover img {
+    transform: scale(1.04);
+}
+
+/* Original line 618 */
+.gallery-center {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+/* Original line 627 */
+.gallery-center h2 {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(40px, 5vw, 85px);
+    line-height: 1;
+    color: #080808;
+    letter-spacing: -1px;
+}
+
+/* Original line 635 */
+.gallery-center p {
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-top: 12px;
+}
+
+/* Original line 641 */
+.gallery-center::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 2px;
+    background: #080808;
+    margin: 22px auto 0;
+}
+
+/* Original line 654 */
+.gallery-navigation {
+    position: absolute;
+    right: 4%;
+    bottom: 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 100;
+    pointer-events: auto;
+}
+
+/* Original line 665 */
+.gallery-navigation button {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 1px solid #080808;
+    background: transparent;
+    color: #080808;
+    font-size: 28px;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    display: grid;
+    place-items: center;
+
+    transition: all 0.3s ease;
+}
+
+/* Original line 682 */
+.gallery-navigation button:hover {
+    background: #080808;
+    color: #fff;
+    transform: scale(1.08);
+}
+
+/* Original line 702 */
+@media (max-width: 768px) {
+.graphic-card {
+        width: 180px;
+        border-radius: 12px;
+    }
+.gallery-heading p {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+.gallery-center h2 {
+        font-size: 42px;
+    }
+.gallery-center p {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+
+/* Original line 738 */
+.work-track {
+    position: relative;
+    height: calc(100dvh + var(--work-travel, 420px));
+    background: #ed101b;
+}
+
+/* Original line 744 */
+.work-track .next-section {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    min-height: 0;
+}
+
+/* Original line 751 */
+.work-track .gallery-heading {
+    width: max-content;
+    text-align: left;
+    z-index: 30;
+    transform-origin: top left;
+}
+
+/* Original line 758 */
+.work-track .gallery-heading h2 {
+    font-family: Anton, sans-serif;
+    font-size: clamp(60px, 13vw, 180px);
+    font-weight: 400;
+    line-height: .95;
+    letter-spacing: -.035em;
+    color: #080808;
+}
+
+/* Original line 767 */
+.work-track .gallery-heading p {
+    color: #080808;
+    font-size: clamp(20px, 3vw, 42px);
+    letter-spacing: .08em;
+    margin-top: .5em;
+}
+
+/* Original line 774 */
+.radial-gallery {
+    touch-action: pan-y;
+    overscroll-behavior: auto;
+    perspective: none;
+}
+
+/* Original line 780 */
+.gallery-center {
+    z-index: 12;
+}
+
+/* Original line 784 */
+@media (max-width: 600px) {
+.work-track .gallery-heading h2 {
+        font-size: 15vw;
+    }
+.gallery-navigation button {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* Original line 913 */
+.lightbox-close:focus-visible,
+.graphic-card:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 5px;
+}
+
+/* Original line 936 */
+.graphic-card {
+    cursor: zoom-in;
+}
+
+/* Original line 940 */
+.graphic-card.is-previewing {
+    pointer-events: none;
+}
+
+/* Original line 944 */
+.graphic-card.is-previewing img {
+    opacity: 0;
+}
+
+/* Original line 948 */
+body.lightbox-open .graphic-card img {
+    transition: none;
+}
+
+/* Original line 952 */
+body.lightbox-open .graphic-card:hover img {
+    transform: none;
+}
+
+/* Original line 12409 */
+.gallery-transition-inner {
+
+    display: block;
+
+    transform-origin: center center;
+
+    backface-visibility: hidden;
+
+}
+
+/* Original line 12502 */
+.work-track {
+
+    --work-travel: 0px;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: none;
+
+    outline: none;
+
+}
+
+/* Original line 12516 */
+.work-track .next-section {
+
+    margin-top: 0;
+
+    border: none;
+
+    outline: none;
+
+}
+
+/* Original line 12565 */
+.gallery-heading {
+
+    transform-origin: top left;
+
+    pointer-events: none;
+
+    will-change: transform;
+
+    z-index: 20;
+
+}
+
+/* Original line 12576 */
+.gallery-heading {
+    position: absolute;
+    transform-origin: top left;
+    will-change: transform;
+    transition: none !important;
+    pointer-events: none;
+    backface-visibility: hidden;
+    z-index: 20;
+}
+
+/* Original line 12585 */
+.work-track {
+    position: relative;
+    height: calc(100svh + var(--work-travel, 150px));
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* Original line 12593 */
+.work-track > .next-section {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    margin: 0;
+}

@@ -1,0 +1,828 @@
+/* =========================================
+   FULLSCREEN UX CASE STUDY
+========================================= */
+
+#uxCaseStudy {
+
+    --cs-accent: #7195ff;
+    --cs-bg: #080808;
+    --cs-text: #e8e4da;
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100dvh;
+
+    max-width: none;
+
+    max-height: none;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: none;
+
+    background: var(--cs-bg);
+
+    color: var(--cs-text);
+
+    overflow: hidden;
+
+    font-family: "DM Sans", sans-serif;
+
+}
+
+#uxCaseStudy:not([open]) {
+
+    display: none !important;
+
+}
+
+#uxCaseStudy[open] {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+#uxCaseStudy::backdrop {
+
+    background: #080808;
+
+}
+
+
+/* =========================================
+   FIXED EDITORIAL HEADER
+========================================= */
+
+.cs-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-shrink: 0;
+
+    height: 75px;
+
+    padding: 0 5vw;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #292929;
+
+    background: #080808;
+
+    z-index: 20;
+
+}
+
+.cs-logo {
+
+    font-size: 30px;
+
+    font-weight: 900;
+
+    letter-spacing: -3px;
+
+}
+
+.cs-logo span {
+
+    color: var(--cs-accent);
+
+}
+
+.cs-header-label {
+
+    font-size: 11px;
+
+    letter-spacing: 0.15em;
+
+    color: #aaa;
+
+}
+
+.cs-close {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #e8e4da;
+
+    font-size: 12px;
+
+    letter-spacing: 0.1em;
+
+    cursor: pointer;
+
+}
+
+.cs-close span {
+
+    font-size: 35px;
+
+    line-height: 1;
+
+    transition: transform 0.4s ease;
+
+}
+
+.cs-close:hover span {
+
+    color: var(--cs-accent);
+
+    transform: rotate(90deg);
+
+}
+
+
+/* =========================================
+   INDEPENDENT SCROLL AREA
+========================================= */
+
+.cs-scroll {
+
+    flex: 1;
+
+    min-height: 0;
+
+    width: 100%;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #555 #080808;
+
+}
+
+.cs-container {
+
+    width: 90%;
+
+    max-width: 1500px;
+
+    margin-inline: auto;
+
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.cs-hero {
+
+    padding: 100px 0 65px;
+
+}
+
+.cs-eyebrow {
+
+    color: var(--cs-accent);
+
+    font-size: 12px;
+
+    letter-spacing: 0.15em;
+
+    margin-bottom: 20px;
+
+}
+
+#csHeadline {
+
+    font-family: "Anton", sans-serif;
+
+    font-size: clamp(65px, 11vw, 190px);
+
+    line-height: 0.98;
+
+    font-weight: 400;
+
+    letter-spacing: -0.025em;
+
+    margin: 0 0 25px;
+
+}
+
+#csHeadline span {
+
+    display: block;
+
+}
+
+.cs-headline-accent {
+
+    color: var(--cs-accent);
+
+}
+
+.cs-subtitle {
+
+    font-size: clamp(20px, 2.5vw, 38px);
+
+    margin: 30px 0 15px;
+
+}
+
+.cs-description {
+
+    max-width: 700px;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    color: #aaa;
+
+}
+
+
+/* =========================================
+   HERO MOCKUPS
+========================================= */
+
+.cs-hero-images {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: 1fr 0.75fr 1fr;
+
+    align-items: center;
+
+    gap: 15px;
+
+    min-height: 500px;
+
+    margin-top: 65px;
+
+    padding: 45px;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+
+            ellipse at center,
+
+            color-mix(
+                in srgb,
+                var(--cs-accent) 22%,
+                #080808
+            ),
+
+            #101010 75%
+
+        );
+
+    border: 1px solid #292929;
+
+}
+
+.cs-hero-images img {
+
+    width: 100%;
+
+    max-height: 500px;
+
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 25px 25px rgba(0, 0, 0, 0.4)
+    );
+
+}
+
+
+/* =========================================
+   PROJECT METADATA
+========================================= */
+
+.cs-meta {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 25px;
+
+    margin-top: 40px;
+
+    padding: 30px 0;
+
+    border-top: 1px solid #333;
+
+    border-bottom: 1px solid #333;
+
+}
+
+.cs-meta-item span {
+
+    color: #888;
+
+    font-size: 11px;
+
+    letter-spacing: 0.12em;
+
+}
+
+.cs-meta-item p {
+
+    font-size: 17px;
+
+    margin: 12px 0 0;
+
+}
+
+
+/* =========================================
+   EDITORIAL CONTENT SECTIONS
+========================================= */
+
+.cs-content-section {
+
+    padding: 110px 0;
+
+    border-bottom: 1px solid #292929;
+
+}
+
+.cs-editorial-grid {
+
+    display: grid;
+
+    grid-template-columns: 0.7fr 2fr;
+
+    gap: 60px;
+
+    align-items: start;
+
+}
+
+.cs-section-label {
+
+    color: var(--cs-accent);
+
+    font-size: 12px;
+
+    letter-spacing: 0.12em;
+
+}
+
+.cs-editorial-grid h2 {
+
+    font-family: "Anton", sans-serif;
+
+    font-weight: 400;
+
+    font-size: clamp(36px, 5vw, 85px);
+
+    line-height: 1.05;
+
+    margin: 0 0 25px;
+
+}
+
+.cs-editorial-grid p {
+
+    max-width: 850px;
+
+    color: #aaa;
+
+    font-size: clamp(16px, 1.6vw, 22px);
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================
+   FEATURES
+========================================= */
+
+.cs-features-section {
+
+    padding: 110px 0;
+
+}
+
+.cs-large-title {
+
+    font-family: "Anton", sans-serif;
+
+    font-weight: 400;
+
+    font-size: clamp(50px, 8vw, 125px);
+
+    line-height: 1;
+
+    margin: 20px 0 55px;
+
+}
+
+.cs-feature-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+
+}
+
+.cs-feature-card {
+
+    min-height: 240px;
+
+    padding: 35px;
+
+    box-sizing: border-box;
+
+    background: #111;
+
+    border: 1px solid #292929;
+
+    transition:
+
+        border-color 0.4s ease,
+
+        background 0.4s ease;
+
+}
+
+.cs-feature-card:hover {
+
+    border-color: var(--cs-accent);
+
+    background: #181818;
+
+}
+
+.cs-feature-card > span {
+
+    font-family: "Anton", sans-serif;
+
+    font-size: 40px;
+
+    color: var(--cs-accent);
+
+}
+
+.cs-feature-card h3 {
+
+    font-size: 26px;
+
+    margin: 30px 0 15px;
+
+}
+
+.cs-feature-card p {
+
+    color: #999;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =========================================
+   INTERFACE GALLERY
+========================================= */
+
+.cs-gallery-section {
+
+    padding: 100px 0;
+
+    background: #101010;
+
+}
+
+.cs-gallery-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+
+}
+
+.cs-gallery-item {
+
+    margin: 0;
+
+    min-width: 0;
+
+    padding: 35px;
+
+    background: #161616;
+
+    border: 1px solid #292929;
+
+    box-sizing: border-box;
+
+}
+
+.cs-gallery-item img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 380px;
+
+    object-fit: contain;
+
+    transition: transform 0.6s ease;
+
+}
+
+.cs-gallery-item:hover img {
+
+    transform: scale(1.035);
+
+}
+
+.cs-gallery-item figcaption {
+
+    margin-top: 25px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid #333;
+
+    color: #999;
+
+    font-size: 11px;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+
+}
+
+
+/* =========================================
+   CASE STUDY ENDING
+========================================= */
+
+.cs-footer {
+
+    padding: 90px 0;
+
+    background: var(--cs-accent);
+
+    color: #080808;
+
+}
+
+.cs-footer .cs-container {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 30px;
+
+}
+
+.cs-footer span {
+
+    font-family: "Anton", sans-serif;
+
+    font-size: clamp(30px, 5vw, 75px);
+
+}
+
+.cs-back-button {
+
+    background: #080808;
+
+    color: #e8e4da;
+
+    border: 1px solid #080808;
+
+    padding: 20px 30px;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+
+        background 0.3s ease,
+
+        color 0.3s ease;
+
+}
+
+.cs-back-button:hover {
+
+    background: #e8e4da;
+
+    color: #080808;
+
+}
+
+#uxCaseStudy button:focus-visible {
+
+    outline: 2px solid #e8e4da;
+
+    outline-offset: 5px;
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+
+    .cs-header {
+
+        height: 60px;
+
+        padding: 0 5vw;
+
+    }
+
+    .cs-header-label {
+
+        font-size: 8px;
+
+        letter-spacing: 0.05em;
+
+    }
+
+    .cs-hero {
+
+        padding: 60px 0 35px;
+
+    }
+
+    #csHeadline {
+
+        font-size: clamp(46px, 10vw, 85px);
+
+        overflow-wrap: anywhere;
+
+    }
+
+    .cs-description {
+
+        font-size: 15px;
+
+    }
+
+    .cs-hero-images {
+
+        min-height: 300px;
+
+        padding: 15px;
+
+        gap: 8px;
+
+        margin-top: 35px;
+
+    }
+
+    .cs-hero-images img {
+
+        max-height: 300px;
+
+    }
+
+    .cs-meta {
+
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 25px;
+
+    }
+
+    .cs-meta-item p {
+
+        font-size: 14px;
+
+    }
+
+    .cs-content-section {
+
+        padding: 65px 0;
+
+    }
+
+    .cs-editorial-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+    }
+
+    .cs-editorial-grid h2 {
+
+        font-size: 42px;
+
+    }
+
+    .cs-editorial-grid p {
+
+        font-size: 16px;
+
+    }
+
+    .cs-feature-grid,
+    .cs-gallery-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .cs-feature-card {
+
+        padding: 25px;
+
+        min-height: 180px;
+
+    }
+
+    .cs-features-section,
+    .cs-gallery-section {
+
+        padding: 60px 0;
+
+    }
+
+    .cs-gallery-item {
+
+        padding: 20px;
+
+    }
+
+    .cs-gallery-item img {
+
+        height: 300px;
+
+    }
+
+    .cs-footer {
+
+        padding: 50px 0;
+
+    }
+
+    .cs-footer .cs-container {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #uxCaseStudy * {
+
+        transition: none !important;
+
+    }
+
+}
+#uxCaseStudy[open] {
+    display: flex !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}

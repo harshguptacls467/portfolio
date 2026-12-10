@@ -1,0 +1,984 @@
+/* ========================================
+   INTRO LOADER
+======================================== */
+.intro-loader {
+    position: fixed;
+    inset: 0;
+    background: #080808;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+.loader-logo {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -3px;
+}
+.loader-logo span {
+    color: #ed101b;
+}
+.loader-track {
+    width: 180px;
+    height: 2px;
+    background: #333;
+    overflow: hidden;
+}
+.loader-progress {
+    width: 100%;
+    height: 100%;
+    background: #ed101b;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+.intro-loader p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #999;
+}
+@media (prefers-reduced-motion: reduce) {
+    .intro-loader {
+        display: none;
+    }
+}
+/* ========================================
+   FOURTH WALL BREAK — LANDING
+======================================== */
+.fw-loader {
+    --fw-black: #080808;
+    --fw-red: #ed101b;
+    --fw-ivory: #e8e4da;
+    --fw-white: #f5f5f5;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    background: var(--fw-black);
+    overflow: hidden;
+    isolation: isolate;
+    z-index: 999999;
+}
+.fw-loader * {
+    box-sizing: border-box;
+}
+.fw-loader h2,
+.fw-loader p {
+    margin: 0;
+}
+/* ========================================
+   INITIAL SCENE VISIBILITY
+   PREVENT PREMATURE RENDERING
+======================================== */
+.fw-loader .fw-explosion,
+.fw-loader .fw-explosion-title,
+.fw-loader .fw-layer,
+.fw-loader .fw-observer,
+.fw-loader .fw-impact,
+.fw-loader .fw-impact-word,
+.fw-loader .fw-curtain,
+.fw-loader .fw-final-note,
+.fw-loader .fw-creator,
+.fw-loader .fw-comment,
+.fw-loader .fw-rejected,
+.fw-loader .fw-cursor,
+.fw-loader .fw-scribble,
+.fw-loader .fw-scribble path {
+    opacity: 0;
+    visibility: hidden;
+}
+/*
+   These are initial states only.
+   GSAP controls visibility during playback.
+   Do not add !important here.
+*/
+/* ========================================
+   SCENE 01 — FAKE WEBSITE
+======================================== */
+.fw-fake {
+    position: absolute;
+    inset: 0;
+    background: var(--fw-ivory);
+    color: var(--fw-black);
+    font-family: "DM Sans", sans-serif;
+    transform-origin: center;
+    z-index: 2;
+}
+.fw-fake-nav {
+    position: absolute;
+    top: 5%;
+    left: 6%;
+    right: 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.fw-fake-nav > span {
+    font-family: Georgia, serif;
+    font-size: 26px;
+}
+.fw-fake-nav > div {
+    display: flex;
+    gap: 35px;
+    font-size: 13px;
+}
+.fw-fake-content {
+    position: absolute;
+    left: 8%;
+    top: 50%;
+    width: 80%;
+    transform: translateY(-50%);
+}
+.fw-fake-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+.fw-fake-title {
+    font-family: Georgia, serif;
+    font-size: clamp(65px, 10vw, 180px);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.065em;
+    margin: 25px 0 !important;
+}
+.fw-fake-content p {
+    color: #55534e;
+    font-size: 16px;
+}
+.fw-fake-btn {
+    display: inline-block;
+    padding: 15px 25px;
+    margin-top: 25px;
+    font-size: 12px;
+    border: 1px solid #080808;
+}
+.fw-fake-footer {
+    position: absolute;
+    bottom: 5%;
+    left: 6%;
+    right: 6%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+/* ========================================
+   RED MARKER
+======================================== */
+.fw-scribble {
+    position: absolute;
+    top: 8%;
+    left: -2%;
+    width: 100%;
+    height: 70%;
+    pointer-events: none;
+    overflow: visible;
+}
+.intro-scribble {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+/* ========================================
+   CREATOR INTERRUPTION
+======================================== */
+.fw-creator {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(48vw, 750px);
+    height: 91%;
+    z-index: 8;
+    pointer-events: none;
+}
+.fw-creator img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+}
+.fw-comment {
+    position: absolute;
+    top: 16%;
+    right: 8%;
+    padding: 12px 25px;
+    background: var(--fw-red);
+    color: var(--fw-white);
+    font-family: "Caveat", cursive;
+    font-size: clamp(27px, 4vw, 70px);
+    transform: rotate(7deg);
+    z-index: 10;
+}
+.fw-rejected {
+    position: absolute;
+    top: 48%;
+    left: 43%;
+    padding: 10px 30px;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(45px, 9vw, 150px);
+    line-height: 1;
+    color: var(--fw-red);
+    border: 7px solid var(--fw-red);
+    transform: translate(-50%, -50%) rotate(-14deg);
+    z-index: 9;
+}
+/* ========================================
+   ANIMATED DESIGNER CURSOR
+======================================== */
+.fw-cursor {
+    position: absolute;
+    top: 20%;
+    left: 70%;
+    z-index: 20;
+    pointer-events: none;
+}
+.fw-cursor svg {
+    width: 32px;
+    height: 40px;
+}
+.fw-cursor span {
+    display: block;
+    margin-left: 20px;
+    padding: 5px 10px;
+    background: var(--fw-red);
+    color: white;
+    border-radius: 3px;
+    font: 11px "DM Sans", sans-serif;
+    white-space: nowrap;
+}
+/* ========================================
+   SCENE 02 — EXPLODED INTERFACE
+======================================== */
+.fw-explosion {
+    position: absolute;
+    inset: 0;
+    background: var(--fw-black);
+    color: var(--fw-white);
+    perspective: 1600px;
+    z-index: 12;
+    pointer-events: none;
+}
+.fw-explosion-title {
+    position: absolute;
+    top: 7%;
+    left: 5%;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(25px, 4vw, 70px);
+}
+.fw-layers {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+}
+/* ========================================
+   COMMON LAYER STYLING
+======================================== */
+.fw-layer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 37vw;
+    height: 55vh;
+    padding: 25px;
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
+    border: 1px solid #ffffff30;
+    border-radius: 6px;
+    box-shadow: 0 30px 80px #00000050;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+    transition: none;
+    will-change: transform, opacity;
+}
+.fw-layer > span {
+    position: relative;
+    z-index: 2;
+    font: 11px "DM Sans", sans-serif;
+    letter-spacing: 2px;
+}
+/* ========================================
+   CODE LAYER
+======================================== */
+.fw-layer-code {
+    background: #181818;
+    color: var(--fw-white);
+}
+.fw-layer-code pre {
+    margin-top: 35px;
+    font-size: clamp(12px, 1.4vw, 23px);
+    line-height: 1.8;
+    color: #ff8990;
+}
+/* ========================================
+   WIREFRAME LAYER
+======================================== */
+.fw-layer-wireframe {
+    background: #292929;
+}
+.fw-wireframe {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 30px 120px 100px;
+    gap: 15px;
+    margin-top: 30px;
+}
+.fw-wireframe div {
+    border: 1px dashed #999;
+}
+.fw-wireframe div:nth-child(1),
+.fw-wireframe div:nth-child(2) {
+    grid-column: 1 / -1;
+}
+/* ========================================
+   DESIGN LAYER
+======================================== */
+.fw-layer-design {
+    background: var(--fw-ivory);
+    color: var(--fw-black);
+}
+.fw-layer-design strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: clamp(60px, 14vw, 220px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+.fw-swatches {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+.fw-swatches i {
+    width: 25%;
+    aspect-ratio: 1;
+}
+.fw-swatches i:nth-child(1) {
+    background: var(--fw-red);
+}
+.fw-swatches i:nth-child(2) {
+    background: var(--fw-black);
+}
+.fw-swatches i:nth-child(3) {
+    background: var(--fw-white);
+}
+/* ========================================
+   EXPERIENCE LAYER
+======================================== */
+.fw-layer-experience {
+    background: var(--fw-red);
+    color: var(--fw-black);
+}
+/*
+   No separate visibility rule for this card.
+   All four cards share the same initial state.
+*/
+.fw-layer-experience h2 {
+    position: relative;
+    margin-top: 30px;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(45px, 7.5vw, 130px);
+    line-height: 0.9;
+    z-index: 2;
+}
+.fw-layer-circle {
+    position: absolute;
+    right: -10%;
+    bottom: -15%;
+    width: 65%;
+    aspect-ratio: 1;
+    background: var(--fw-white);
+    border-radius: 50%;
+}
+/* ========================================
+   SCENE 03 — THE OBSERVER
+======================================== */
+.fw-observer {
+    position: absolute;
+    inset: 0;
+    background: var(--fw-black);
+    color: var(--fw-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 15;
+}
+.fw-observer-label {
+    position: absolute;
+    top: 6%;
+    left: 5%;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #999;
+}
+.fw-eye {
+    position: relative;
+    width: 110px;
+    height: 65px;
+    border: 2px solid var(--fw-white);
+    border-radius: 70% 10%;
+    transform: rotate(35deg);
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+.fw-eye-pupil {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 42px;
+    height: 42px;
+    transform: translate(-50%, -50%);
+    background: var(--fw-red);
+    border-radius: 50%;
+}
+.fw-observer-text {
+    text-align: center;
+}
+.fw-observer-text h2 {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(48px, 10vw, 180px);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+}
+.fw-observer-text span {
+    color: var(--fw-red);
+}
+.fw-observer p {
+    margin-top: 25px;
+    font-family: "Caveat", cursive;
+    font-size: clamp(25px, 3vw, 50px);
+    color: #c5c5c5;
+}
+/* ========================================
+   CINEMATIC TYPOGRAPHIC IMPACT
+======================================== */
+.fw-impact {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #080808;
+    overflow: hidden;
+    isolation: isolate;
+    z-index: 18;
+}
+/* ========================================
+   PERFECT CENTER ALIGNMENT
+======================================== */
+.fw-impact .fw-impact-word {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: none;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(65px, 18vw, 300px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+    color: #f5f5f5;
+    z-index: 5;
+    pointer-events: none;
+}
+.fw-impact-word span {
+    display: block;
+    text-align: center;
+    transform-origin: center center;
+    will-change: transform, opacity;
+}
+.fw-impact .impact-build {
+    color: #080808;
+}
+/* ========================================
+   EDITORIAL GRID
+======================================== */
+.fw-impact-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            #ffffff08 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            #ffffff08 1px,
+            transparent 1px
+        );
+    background-size: 80px 80px;
+    z-index: 1;
+}
+/* ========================================
+   HORIZONTAL LINE
+======================================== */
+.fw-impact-line {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background: #ffffff60;
+    transform-origin: center;
+    z-index: 3;
+}
+/* ========================================
+   RED SCREEN WIPE
+======================================== */
+.fw-impact-red {
+    position: absolute;
+    inset: 0;
+    background: #ed101b;
+    z-index: 4;
+}
+/* ========================================
+   CINEMATIC EXPANDING RING
+======================================== */
+.fw-impact-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(38vw, 520px);
+    aspect-ratio: 1;
+    border: 2px solid #ed101b;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+/* ========================================
+   EDITORIAL LABELS
+======================================== */
+.fw-impact-top,
+.fw-impact-bottom {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #f5f5f5;
+    mix-blend-mode: difference;
+    z-index: 10;
+}
+.fw-impact-top {
+    top: 6%;
+}
+.fw-impact-bottom {
+    bottom: 6%;
+}
+.fw-impact-star {
+    font-size: 35px;
+}
+/* ========================================
+   TYPOGRAPHIC IMPACT — MOBILE
+======================================== */
+@media (max-width: 768px) {
+    .fw-impact .fw-impact-word {
+        font-size: 19vw;
+    }
+    .fw-impact-grid {
+        background-size: 40px 40px;
+    }
+    .fw-impact-top,
+    .fw-impact-bottom {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+    .fw-impact-ring {
+        width: 65vw;
+    }
+}
+/* ========================================
+   FINAL CURTAIN
+======================================== */
+.fw-curtain {
+    position: absolute;
+    inset: 0;
+    z-index: 22;
+    pointer-events: none;
+}
+.fw-curtain-left,
+.fw-curtain-right {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    display: flex;
+    align-items: center;
+    background: var(--fw-red);
+    color: var(--fw-black);
+    overflow: hidden;
+}
+.fw-curtain-left {
+    left: 0;
+    justify-content: flex-end;
+}
+.fw-curtain-right {
+    right: 0;
+    justify-content: flex-start;
+}
+.fw-curtain-left span,
+.fw-curtain-right span {
+    font-family: "Anton", sans-serif;
+    font-size: 15vw;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    padding: 0 20px;
+}
+.fw-final-note {
+    position: absolute;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+    font-family: "Caveat", cursive;
+    font-size: clamp(25px, 4vw, 65px);
+    color: var(--fw-black);
+    white-space: nowrap;
+}
+/* ========================================
+   SKIP BUTTON
+======================================== */
+.fw-skip {
+    position: absolute;
+    right: 25px;
+    bottom: 25px;
+    z-index: 50;
+    padding: 11px 18px;
+    background: #080808;
+    color: white;
+    border: 1px solid #ffffff40;
+    border-radius: 50px;
+    font: 10px "DM Sans", sans-serif;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+}
+.fw-skip:hover {
+    background: var(--fw-red);
+}
+/* ========================================
+   FAKE WEBSITE — BUTTON INTERACTIONS
+======================================== */
+.fw-fake-nav button,
+.fw-fake-btn {
+    background: transparent;
+    color: #080808;
+    font-family: "DM Sans", sans-serif;
+    cursor: pointer;
+}
+.fw-fake-nav button {
+    border: none;
+    font-size: 13px;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+.fw-fake-nav button:hover {
+    color: #ed101b;
+}
+.fw-fake-btn {
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+.fw-fake-btn:hover {
+    background: #080808;
+    color: #f5f5f5;
+}
+.fw-fake-nav button:disabled,
+.fw-fake-btn:disabled {
+    cursor: default;
+    pointer-events: none;
+}
+.fw-fake-nav button:focus-visible,
+.fw-fake-btn:focus-visible {
+    outline: 2px solid #ed101b;
+    outline-offset: 5px;
+}
+/* ========================================
+   LANDING — MOBILE RESPONSIVE
+======================================== */
+@media (max-width: 768px) {
+    .fw-fake-nav > div {
+        gap: 15px;
+        font-size: 10px;
+    }
+    .fw-fake-nav > span {
+        font-size: 18px;
+    }
+    .fw-fake-title {
+        font-size: 15vw;
+    }
+    .fw-fake-content {
+        width: 90%;
+    }
+    .fw-creator {
+        width: 78vw;
+        height: 75%;
+    }
+    .fw-comment {
+        top: 12%;
+        right: 5%;
+    }
+    .fw-rejected {
+        font-size: 15vw;
+        border-width: 4px;
+    }
+    .fw-layer {
+        width: 65vw;
+        height: 40vh;
+        padding: 15px;
+    }
+    .fw-layer-experience h2 {
+        font-size: 14vw;
+    }
+    .fw-layer-code pre {
+        font-size: 10px;
+    }
+    .fw-wireframe {
+        grid-template-rows: 20px 65px 50px;
+        gap: 8px;
+    }
+    .fw-observer-text h2 {
+        font-size: 13vw;
+    }
+    .fw-impact-word {
+        font-size: 25vw;
+    }
+    .fw-skip {
+        bottom: 15px;
+        right: 15px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fw-loader {
+        display: none;
+    }
+}
+/* ========================================
+   EXPERIENCE SELECTOR
+======================================== */
+.experience-selector {
+    --exp-black: #080808;
+    --exp-red: #ed101b;
+    --exp-cream: #e8e4da;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 5vw;
+    box-sizing: border-box;
+    background: var(--exp-black);
+    color: var(--exp-cream);
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+    pointer-events: auto;
+}
+/* ========================================
+   EXPERIENCE SELECTOR — TOP BAR
+======================================== */
+.experience-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #333;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+}
+.experience-logo {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+.experience-logo span {
+    color: var(--exp-red);
+}
+/* ========================================
+   EXPERIENCE SELECTOR — MAIN CONTENT
+======================================== */
+.experience-main {
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+    padding: 24px 0;
+}
+.experience-eyebrow {
+    margin-bottom: 12px;
+    color: var(--exp-red);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+}
+.experience-main h1 {
+    margin: 0 0 30px;
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    font-size: clamp(48px, 7.5vw, 125px);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+}
+.experience-main h1 span {
+    color: var(--exp-red);
+}
+/* ========================================
+   EXPERIENCE SELECTOR — OPTION CARDS
+======================================== */
+.experience-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+.experience-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 210px;
+    padding: 22px;
+    border: 1px solid #444;
+    background: transparent;
+    color: var(--exp-cream);
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+        background 0.4s ease,
+        color 0.4s ease,
+        border-color 0.4s ease;
+}
+.experience-option-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+}
+.experience-option-top span:last-child {
+    font-size: 25px;
+    transition: transform 0.4s ease;
+}
+.experience-option h2 {
+    margin: 20px 0;
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    font-size: clamp(30px, 3.5vw, 65px);
+    line-height: 1;
+    transition: transform 0.5s
+        cubic-bezier(0.76, 0, 0.24, 1);
+}
+.experience-option p {
+    margin: 0;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: 0.8;
+}
+/* ========================================
+   IMMERSIVE CARD
+======================================== */
+.experience-immersive {
+    background: var(--exp-red);
+    border-color: var(--exp-red);
+    color: var(--exp-cream);
+}
+.experience-immersive:hover {
+    background: var(--exp-cream);
+    color: var(--exp-black);
+    border-color: var(--exp-cream);
+}
+/* ========================================
+   DIRECT CARD
+======================================== */
+.experience-direct:hover {
+    background: var(--exp-cream);
+    color: var(--exp-black);
+    border-color: var(--exp-cream);
+}
+/* ========================================
+   MICRO INTERACTIONS
+======================================== */
+.experience-option:hover h2 {
+    transform: translateX(8px);
+}
+.experience-option:hover
+.experience-option-top span:last-child {
+    transform: translate(4px, -4px);
+}
+.experience-option:focus-visible {
+    outline: 2px solid var(--exp-cream);
+    outline-offset: 4px;
+}
+.experience-option:disabled {
+    cursor: default;
+}
+/* ========================================
+   EXPERIENCE SELECTOR — FOOTER
+======================================== */
+.experience-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #333;
+    padding-top: 18px;
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+}
+/* ========================================
+   EXPERIENCE SELECTOR — MOBILE
+======================================== */
+@media (max-width: 768px) {
+    .experience-selector {
+        padding: 20px;
+    }
+    .experience-top {
+        font-size: 9px;
+    }
+    .experience-top > span:last-child {
+        display: none;
+    }
+    .experience-main h1 {
+        font-size: clamp(42px, 11vw, 78px);
+        margin-bottom: 24px;
+    }
+    .experience-options {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .experience-option {
+        min-height: 160px;
+        padding: 16px;
+    }
+    .experience-option h2 {
+        font-size: 36px;
+        margin: 12px 0;
+    }
+    .experience-option p {
+        font-size: 12px;
+    }
+    .experience-footer {
+        gap: 15px;
+        font-size: 8px;
+    }
+}
+/* ========================================
+   REDUCED MOTION
+======================================== */
+@media (prefers-reduced-motion: reduce) {
+    .experience-selector * {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,1553 @@
+/* =========================================
+   DIGITAL LAB — DESIGN SYSTEM
+========================================= */
+.digital-lab {
+    --dla-red: #ed101b;
+    --dla-black: #080808;
+    --dla-white: #e8e4da;
+    --dla-muted: #898989;
+    --dla-border: #ffffff20;
+    position: relative;
+    width: 100%;
+    background: var(--dla-black);
+    color: var(--dla-white);
+    padding: 100px 0 60px;
+    font-family: "DM Sans", sans-serif;
+}
+.digital-lab *,
+.digital-lab *::before,
+.digital-lab *::after {
+    box-sizing: border-box;
+}
+.digital-lab [hidden] {
+    display: none !important;
+}
+.digital-lab button,
+.digital-lab a {
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+.digital-lab button {
+    cursor: pointer;
+}
+.digital-lab button:focus-visible,
+.digital-lab a:focus-visible {
+    outline: 2px solid var(--dla-white);
+    outline-offset: 5px;
+}
+.dla-container {
+    position: relative;
+    width: 90%;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+/* =========================================
+   SECTION HEADER
+========================================= */
+.dla-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--dla-border);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--dla-muted);
+}
+.dla-online,
+.dla-file-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.dla-online i,
+.dla-file-status i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dla-red);
+    box-shadow: 0 0 15px #ed101b80;
+    animation: dlaPulse 2s infinite;
+}
+@keyframes dlaPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.35;
+    }
+}
+/* =========================================
+   MAIN TYPOGRAPHY
+========================================= */
+.dla-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 65px 0 70px;
+}
+.dla-mask {
+    overflow: hidden;
+    padding-bottom: 0.08em;
+}
+.dla-heading-title {
+    flex: 1;
+    min-width: 0;
+}
+.dla-heading-title h2 {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(65px, 12.5vw, 220px);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    margin: 0;
+}
+.dla-heading-title .dla-mask:nth-child(2) h2 {
+    color: var(--dla-red);
+}
+.dla-heading-title h2 span {
+    color: var(--dla-white);
+}
+.dla-heading-meta {
+    width: 230px;
+    flex-shrink: 0;
+    padding-bottom: 10px;
+}
+.dla-heading-meta > span {
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    color: var(--dla-muted);
+}
+.dla-heading-meta p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 22px 0;
+}
+/* =========================================
+   DIGITAL ARCHIVE
+========================================= */
+.dla-archive-top,
+.dla-archive-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--dla-muted);
+}
+.dla-archive-top {
+    border-top: 1px solid var(--dla-border);
+}
+.dla-archive-bottom {
+    border-bottom: 1px solid var(--dla-border);
+}
+.dla-deck {
+    display: flex;
+    gap: 15px;
+    padding: 12px 0 25px;
+    perspective: 1500px;
+}
+/* =========================================
+   DIGITAL CARTRIDGES
+========================================= */
+.dla-card {
+    --card-bg: #ed101b;
+    --card-fg: #080808;
+    position: relative;
+    display: block;
+    flex: 1;
+    min-width: 0;
+    height: clamp(340px, 33vw, 550px);
+    padding: 24px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--card-fg);
+    text-align: left;
+    isolation: isolate;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    box-shadow:
+        0 5px 0 #363636,
+        0 10px 0 #191919,
+        0 20px 30px #00000040;
+    transition:
+        flex 0.65s cubic-bezier(.16, 1, .3, 1),
+        filter 0.4s,
+        box-shadow 0.4s;
+}
+.dla-card::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    opacity: 0.3;
+    pointer-events: none;
+}
+.dla-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        #ffffff30,
+        transparent 65%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+}
+.dla-card-top {
+    position: absolute;
+    top: 25px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 5;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+.dla-card-arrow {
+    font-size: 28px;
+    transition: transform 0.5s;
+}
+.dla-card-art {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    text-align: center;
+    font-size: clamp(180px, 26vw, 440px);
+    line-height: 1;
+    opacity: 0.15;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: -1;
+    transition:
+        transform 0.8s cubic-bezier(.16, 1, .3, 1),
+        opacity 0.5s;
+}
+/* CARTRIDGE TITLE */
+.dla-card-title {
+    position: absolute;
+    top: 38%;
+    left: 24px;
+    right: 24px;
+    margin: 0;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(30px, 4vw, 68px);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+    z-index: 4;
+    transition:
+        transform 0.65s cubic-bezier(.16, 1, .3, 1),
+        top 0.65s cubic-bezier(.16, 1, .3, 1);
+}
+.dla-card-title span {
+    display: block;
+}
+/* MINI WEBSITE PREVIEW */
+.dla-card-preview {
+    position: absolute;
+    top: 17%;
+    left: 8%;
+    width: 84%;
+    height: 43%;
+    background: #111;
+    border: 1px solid #ffffff50;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 20px 30px #00000040;
+    opacity: 0;
+    transform:
+        translateY(60px)
+        rotate(-8deg)
+        scale(0.8);
+    transition:
+        opacity 0.45s,
+        transform 0.7s cubic-bezier(.16, 1, .3, 1);
+}
+.dla-mini-bar {
+    height: 19px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 9px;
+    background: #292929;
+}
+.dla-mini-bar i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #999;
+}
+.dla-card-preview img {
+    display: block;
+    width: 100%;
+    height: calc(100% - 19px);
+    object-fit: cover;
+    object-position: top;
+}
+/* CARTRIDGE FOOTER */
+.dla-card-footer {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 25px;
+}
+.dla-card-category {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+.dla-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 13px;
+    border-top: 1px solid currentColor;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+.dla-barcode {
+    width: 65px;
+    height: 22px;
+    background: repeating-linear-gradient(
+        90deg,
+        currentColor 0 2px,
+        transparent 2px 4px,
+        currentColor 4px 5px,
+        transparent 5px 8px
+    );
+}
+/* =========================================
+   CARTRIDGE HOVER EXPERIENCE
+========================================= */
+@media (hover: hover) and (pointer: fine) {
+    .dla-deck:has(.dla-card:hover) .dla-card:not(:hover) {
+        filter: brightness(0.55);
+    }
+    .dla-card:hover {
+        flex: 1.45;
+        box-shadow:
+            0 8px 0 #303030,
+            0 25px 50px #00000090;
+    }
+    .dla-card:hover::after {
+        opacity: 1;
+    }
+    .dla-card:hover .dla-card-arrow {
+        transform: rotate(45deg);
+    }
+    .dla-card:hover .dla-card-art {
+        transform:
+            translate(-50%, -50%)
+            rotate(35deg)
+            scale(1.3);
+        opacity: 0.25;
+    }
+    .dla-card:hover .dla-card-preview {
+        opacity: 1;
+        transform:
+            translateY(0)
+            rotate(-3deg)
+            scale(1);
+    }
+    .dla-card:hover .dla-card-title {
+        top: 64%;
+        transform: scale(0.7);
+        transform-origin: left top;
+    }
+}
+/* =========================================
+   INTERACTIVE WORKBENCH
+========================================= */
+.dla-workbench {
+    --project-color: #ed101b;
+    --project-bg: #242424;
+    position: relative;
+    width: 100%;
+}
+.dla-workbench-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px 0;
+    border-top: 1px solid var(--dla-border);
+}
+.dla-file-status {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--dla-muted);
+}
+.dla-close {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: transparent;
+    border: 1px solid #ffffff30;
+    border-radius: 40px;
+    padding: 10px 18px;
+    color: var(--dla-white);
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+.dla-close span {
+    font-size: 20px;
+    line-height: 1;
+}
+.dla-close:hover {
+    background: var(--dla-white);
+    color: var(--dla-black);
+}
+/* =========================================
+   PROJECT STAGE
+========================================= */
+.dla-stage {
+    position: relative;
+    height: clamp(450px, 55vw, 760px);
+    border: 1px solid #ffffff20;
+    border-radius: 8px;
+    background: var(--project-bg);
+    overflow: hidden;
+    perspective: 1600px;
+    isolation: isolate;
+    /* Vertical document scrolling remains enabled */
+    touch-action: pan-y pinch-zoom;
+}
+.dla-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            #ffffff09 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            #ffffff09 1px,
+            transparent 1px
+        );
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+.dla-stage-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at 50% 50%,
+        var(--project-color),
+        transparent 65%
+    );
+    opacity: 0.12;
+    pointer-events: none;
+}
+.dla-stage-number {
+    position: absolute;
+    top: 0;
+    left: 2%;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(200px, 40vw, 650px);
+    color: #ffffff08;
+    line-height: 1;
+    pointer-events: none;
+}
+/* =========================================
+   EXPERIENCE / BLUEPRINT SWITCH
+========================================= */
+.dla-mode-switch {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    display: flex;
+    gap: 4px;
+    padding: 5px;
+    background: #080808bb;
+    border: 1px solid #ffffff20;
+    border-radius: 40px;
+    z-index: 20;
+}
+.dla-mode-switch button {
+    background: transparent;
+    border: 0;
+    padding: 12px 18px;
+    border-radius: 40px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #999;
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+.dla-mode-switch button.active {
+    background: var(--dla-white);
+    color: var(--dla-black);
+}
+/* =========================================
+   3D MOCKUP COMPOSITION
+========================================= */
+.dla-scene,
+.dla-device-group {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    pointer-events: none;
+}
+.dla-browser {
+    position: absolute;
+    top: 15%;
+    left: 10%;
+    width: 72%;
+    height: 70%;
+    background: #111;
+    border: 1px solid #ffffff50;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px #00000080;
+    transform-origin: center;
+}
+.dla-browser-bar {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #292929;
+    padding: 0 12px;
+}
+.dla-browser-bar i {
+    width: 8px;
+    height: 8px;
+    background: #666;
+    border-radius: 50%;
+}
+.dla-browser-bar i:first-child {
+    background: #ed101b;
+}
+.dla-browser-bar span {
+    margin-left: 15px;
+    font-size: 10px;
+    color: #aaa;
+}
+.dla-browser-screen {
+    width: 100%;
+    height: calc(100% - 30px);
+    overflow: hidden;
+    background: #151515;
+}
+.dla-browser-screen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+/* MOBILE MOCKUP */
+.dla-phone {
+    position: absolute;
+    right: 8%;
+    bottom: 8%;
+    width: 19%;
+    height: 66%;
+    padding: 6px;
+    background: #080808;
+    border: 2px solid #555;
+    border-radius: clamp(15px, 2vw, 30px);
+    overflow: hidden;
+    box-shadow: 0 25px 50px #00000090;
+    transform: translateZ(60px);
+    z-index: 5;
+}
+.dla-phone::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35%;
+    height: 10px;
+    border-radius: 20px;
+    background: #080808;
+    z-index: 2;
+}
+.dla-phone img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+    object-position: top;
+}
+/* =========================================
+   EXPLODED WEBSITE LAYERS
+========================================= */
+.dla-layer {
+    position: absolute;
+    top: 15%;
+    left: 10%;
+    width: 72%;
+    height: 70%;
+    border: 1px solid var(--project-color);
+    border-radius: 8px;
+    background: #080808bb;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.dla-layer span {
+    position: absolute;
+    left: 15px;
+    bottom: 15px;
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--dla-white);
+    z-index: 2;
+}
+.dla-layer-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    opacity: 0.45;
+}
+.dla-layer-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 25% 35%;
+    padding: 6%;
+    gap: 12px;
+}
+.dla-layer-layout div {
+    border: 1px dashed var(--project-color);
+    background: #ffffff05;
+}
+.dla-layer-layout div:first-child {
+    grid-column: span 2;
+}
+.dla-layer-type {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.dla-layer-type strong {
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    font-size: clamp(80px, 16vw, 220px);
+    color: var(--dla-white);
+}
+/* =========================================
+   TECHNICAL BLUEPRINT
+========================================= */
+.dla-blueprint {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 10;
+}
+.dla-piece {
+    position: absolute;
+    background: #080808e8;
+    border: 1px solid #ffffff40;
+    border-radius: 6px;
+    padding: 16px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 40px #00000050;
+}
+.dla-piece > span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #aaa;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #ffffff20;
+}
+.dla-code {
+    top: 18%;
+    right: 5%;
+    width: 29%;
+}
+.dla-code pre {
+    margin: 14px 0 0;
+    font-size: clamp(10px, 1vw, 14px);
+    line-height: 1.7;
+    color: var(--project-color);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.dla-type {
+    left: 4%;
+    bottom: 8%;
+    width: 20%;
+}
+.dla-type strong {
+    display: block;
+    font-size: clamp(35px, 6vw, 90px);
+    line-height: 1.3;
+}
+.dla-type small {
+    color: #aaa;
+    font-size: 10px;
+}
+.dla-palette {
+    right: 5%;
+    bottom: 12%;
+    width: 26%;
+}
+#dlaColors {
+    display: flex;
+    gap: 7px;
+    margin-top: 14px;
+}
+.dla-swatch {
+    flex: 1;
+    min-width: 0;
+    aspect-ratio: 1;
+    border: 1px solid #ffffff30;
+    border-radius: 4px;
+}
+/* =========================================
+   SIGNATURE SHUTTER TRANSITION
+========================================= */
+.dla-curtain {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    pointer-events: none;
+    visibility: hidden;
+    z-index: 50;
+}
+.dla-curtain > div {
+    flex: 1;
+    height: 100%;
+    background: var(--dla-red);
+    transform: scaleY(0);
+    transform-origin: bottom;
+}
+.dla-stage-footer {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #aaa;
+    pointer-events: none;
+}
+/* =========================================
+   PROJECT INFORMATION
+========================================= */
+.dla-project-info {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 35px 0;
+    border-bottom: 1px solid var(--dla-border);
+}
+#dlaCategory {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--dla-red);
+}
+#dlaProjectTitle {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(40px, 6vw, 100px);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 15px 0;
+}
+#dlaDescription {
+    max-width: 650px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #aaa;
+}
+.dla-tech {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+.dla-tech span {
+    border: 1px solid #ffffff30;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+.dla-project-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 20px;
+    flex-shrink: 0;
+}
+/* =========================================
+   MAGNETIC LIVE BUTTON
+========================================= */
+.dla-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 30px;
+    padding: 6px 6px 6px 20px;
+    background: transparent;
+    border: 1px solid #ffffff40;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 11px;
+    color: var(--dla-white);
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+.dla-live i {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--dla-red);
+    color: var(--dla-black);
+    font-style: normal;
+    font-size: 25px;
+    transition: transform 0.4s;
+}
+.dla-live:hover {
+    background: var(--dla-white);
+    color: var(--dla-black);
+}
+.dla-live:hover i {
+    transform: rotate(45deg);
+}
+/* PROJECT NAVIGATION */
+.dla-navigation {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+.dla-navigation button {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid #ffffff30;
+    background: transparent;
+    color: var(--dla-white);
+    font-size: 22px;
+    transition:
+        background 0.3s,
+        color 0.3s,
+        border-color 0.3s;
+}
+.dla-navigation button:hover {
+    background: var(--dla-red);
+    color: var(--dla-black);
+    border-color: var(--dla-red);
+}
+#dlaCounter {
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+/* =========================================
+   GSAP FLIP TEMPORARY CLONE
+========================================= */
+.dla-container .dla-ghost {
+    position: absolute !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    flex: none !important;
+    z-index: 100;
+    pointer-events: none !important;
+    transition: none !important;
+    filter: none !important;
+    overflow: hidden;
+}
+/* =========================================
+   SECTION ENDING
+========================================= */
+.dla-ending {
+    padding-top: 110px;
+    text-align: center;
+}
+.dla-ending-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 40px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #888;
+    border-top: 1px solid var(--dla-border);
+    padding-top: 20px;
+}
+.dla-ending h2 {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(40px, 9vw, 170px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    margin: 0;
+}
+.dla-ending .dla-mask:nth-of-type(3) h2 {
+    color: var(--dla-red);
+}
+.dla-ending h2 span {
+    color: var(--dla-white);
+}
+.dla-continue {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    text-decoration: none;
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 40px;
+}
+.dla-continue span {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #ffffff30;
+    font-size: 20px;
+    color: var(--dla-white);
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+.dla-continue:hover span {
+    background: var(--dla-red);
+    color: var(--dla-black);
+}
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+@media (max-width: 1100px) {
+    .dla-heading-meta {
+        width: 180px;
+    }
+    .dla-heading-title h2 {
+        font-size: 12vw;
+    }
+    .dla-card {
+        height: 360px;
+        padding: 18px;
+    }
+    .dla-card-top {
+        left: 18px;
+        right: 18px;
+    }
+    .dla-card-title {
+        left: 18px;
+        right: 18px;
+        font-size: clamp(27px, 3.9vw, 44px);
+    }
+    .dla-card-footer {
+        left: 18px;
+        right: 18px;
+    }
+}
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+@media (max-width: 768px) {
+    .digital-lab {
+        padding: 65px 0 45px;
+    }
+    .dla-container {
+        width: 92%;
+    }
+    .dla-top {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+    .dla-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        padding: 40px 0;
+    }
+    .dla-heading-title h2 {
+        font-size: 14.5vw;
+    }
+    .dla-heading-meta {
+        width: 100%;
+    }
+    .dla-heading-meta p {
+        margin: 10px 0;
+        font-size: 14px;
+    }
+    .dla-deck {
+        flex-direction: column;
+        gap: 22px;
+    }
+    .dla-card {
+        flex: none;
+        width: 100%;
+        height: 320px;
+    }
+    .dla-card-title {
+        font-size: 42px;
+        top: 35%;
+    }
+    .dla-card-art {
+        font-size: 260px;
+    }
+    .dla-card-preview {
+        width: 42%;
+        height: 35%;
+        top: 33%;
+        left: auto;
+        right: 8%;
+        opacity: 0.8;
+        transform:
+            rotate(-5deg)
+            scale(1);
+    }
+    .dla-card-title {
+        max-width: 53%;
+        font-size: clamp(27px, 6vw, 44px);
+    }
+    .dla-archive-top,
+    .dla-archive-bottom {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+    .dla-stage {
+        height: 480px;
+    }
+    .dla-browser {
+        top: 25%;
+        left: 6%;
+        width: 82%;
+        height: 48%;
+    }
+    .dla-phone {
+        width: 23%;
+        height: 43%;
+        right: 5%;
+        bottom: 14%;
+        padding: 3px;
+    }
+    .dla-mode-switch {
+        top: 12px;
+        right: 12px;
+    }
+    .dla-mode-switch button {
+        font-size: 8px;
+        padding: 10px;
+    }
+    .dla-stage-footer {
+        left: 10px;
+        right: 10px;
+        font-size: 7px;
+        letter-spacing: 0.5px;
+    }
+    .dla-project-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+    .dla-project-actions {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .dla-code {
+        width: 48%;
+        top: 17%;
+        right: 3%;
+    }
+    .dla-type {
+        width: 32%;
+        bottom: 12%;
+        left: 3%;
+    }
+    .dla-palette {
+        width: 40%;
+        bottom: 12%;
+        right: 3%;
+    }
+    .dla-piece {
+        padding: 10px;
+    }
+    .dla-piece > span {
+        font-size: 8px;
+    }
+    .dla-file-status,
+    .dla-close {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+    .dla-ending {
+        padding-top: 70px;
+    }
+    .dla-ending-top {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+}
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+@media (prefers-reduced-motion: reduce) {
+    .digital-lab *,
+    .digital-lab *::before,
+    .digital-lab *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* =========================================
+   DIGITAL LAB — TWO SCREEN EXPERIENCE
+========================================= */
+.digital-lab {
+    padding: 0;
+}
+.dla-container {
+    position: relative;
+    width: 90%;
+    margin: 0 auto;
+}
+/* =========================================
+   SCREEN 01 — FULLSCREEN INTRODUCTION
+========================================= */
+.dla-intro-screen {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px 0;
+    overflow: hidden;
+}
+.dla-intro-screen .dla-top {
+    flex-shrink: 0;
+}
+.dla-intro-screen .dla-heading {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    padding: 30px 0;
+    transform-origin: center;
+    will-change: transform, opacity;
+}
+.dla-intro-screen .dla-heading-title {
+    flex: none;
+    width: 100%;
+}
+.dla-intro-screen .dla-heading-title h2 {
+    font-size: min(15vw, 24svh);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+}
+.dla-intro-screen .dla-heading-meta {
+    width: 100%;
+    max-width: 500px;
+    padding: 0;
+}
+.dla-intro-screen .dla-heading-meta p {
+    font-size: 13px;
+    margin: 12px 0;
+    color: #999;
+}
+.dla-intro-screen .dla-heading-meta > span {
+    font-size: 9px;
+}
+/* INTRO SCROLL INDICATOR */
+.dla-intro-scroll {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: #999;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+.dla-intro-scroll span:last-child {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #ffffff30;
+    border-radius: 50%;
+    color: #e8e4da;
+    font-size: 21px;
+    animation: dlaArrowFloat 2s infinite;
+}
+@keyframes dlaArrowFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(5px);
+    }
+}
+/* =========================================
+   SCREEN 02 — INTERACTIVE EXHIBITION
+========================================= */
+.dla-exhibition-screen {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    min-height: 100svh;
+    padding: 25px 0 18px;
+}
+/* =========================================
+   ARCHIVE SCREEN
+========================================= */
+.dla-exhibition-screen .dla-archive {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    justify-content: center;
+}
+.dla-exhibition-screen .dla-deck {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+    padding: 15px 0 25px;
+}
+.dla-exhibition-screen .dla-card {
+    height: auto;
+    min-height: 320px;
+    max-height: 100%;
+}
+.dla-exhibition-screen .dla-card-title {
+    font-size: clamp(30px, 4.5vw, 75px);
+}
+.dla-exhibition-screen .dla-archive-top,
+.dla-exhibition-screen .dla-archive-bottom {
+    flex-shrink: 0;
+}
+/* =========================================
+   WORKBENCH SCREEN
+========================================= */
+.dla-exhibition-screen .dla-workbench {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    gap: 14px;
+}
+.dla-workbench-top {
+    flex-shrink: 0;
+    padding: 8px 0;
+}
+/* =========================================
+   FIT PROJECT STAGE INTO VIEWPORT
+========================================= */
+.dla-exhibition-screen .dla-stage {
+    flex: 1;
+    height: auto;
+    min-height: 340px;
+    width: 100%;
+    border-radius: 6px;
+}
+.dla-browser {
+    top: 12%;
+    left: 13%;
+    width: 68%;
+    height: 76%;
+}
+.dla-phone {
+    width: 17%;
+    height: 73%;
+    bottom: 8%;
+    right: 10%;
+}
+.dla-stage-number {
+    font-size: min(40vw, 55svh);
+}
+.dla-layer {
+    top: 12%;
+    left: 13%;
+    width: 68%;
+    height: 76%;
+}
+/* =========================================
+   COMPACT PROJECT INFORMATION
+========================================= */
+.dla-exhibition-screen .dla-project-info {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto;
+    align-items: center;
+    gap: 25px;
+    padding: 8px 0 18px;
+}
+#dlaCategory {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+#dlaProjectTitle {
+    font-size: clamp(28px, 3.8vw, 60px);
+    line-height: 1.05;
+    margin: 8px 0;
+}
+#dlaDescription {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 5px 0;
+    max-width: 750px;
+}
+.dla-tech {
+    gap: 5px;
+    margin-top: 10px;
+}
+.dla-tech span {
+    padding: 5px 10px;
+    font-size: 9px;
+}
+.dla-project-actions {
+    gap: 12px;
+}
+.dla-live {
+    padding: 4px 4px 4px 15px;
+    font-size: 10px;
+    gap: 20px;
+}
+.dla-live i {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+}
+.dla-navigation {
+    gap: 12px;
+}
+.dla-navigation button {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+}
+/* =========================================
+   COMPACT BLUEPRINT
+========================================= */
+.dla-mode-switch {
+    top: 12px;
+    right: 15px;
+}
+.dla-mode-switch button {
+    padding: 9px 14px;
+    font-size: 9px;
+}
+.dla-piece {
+    padding: 12px;
+}
+.dla-piece > span {
+    font-size: 8px;
+    padding-bottom: 8px;
+}
+.dla-code {
+    top: 18%;
+    width: 26%;
+}
+.dla-code pre {
+    font-size: clamp(9px, 0.85vw, 12px);
+    line-height: 1.4;
+}
+.dla-type strong {
+    font-size: clamp(30px, 4vw, 65px);
+}
+.dla-swatch {
+    max-width: 40px;
+}
+.dla-stage-footer {
+    bottom: 10px;
+    font-size: 8px;
+}
+/* =========================================
+   SCREEN FOOTER
+========================================= */
+.dla-screen-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 15px;
+    padding: 12px 0;
+    border-top: 1px solid #ffffff20;
+    color: #888;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+.dla-screen-footer a {
+    color: #e8e4da;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.dla-screen-footer a:hover {
+    color: #ed101b;
+}
+/* =========================================
+   EXACT DESKTOP VIEWPORT HEIGHT
+========================================= */
+@media (min-width: 901px)
+and (min-height: 700px) {
+    .dla-intro-screen,
+    .dla-exhibition-screen {
+        height: 100svh;
+        min-height: 100svh;
+    }
+}
+/* =========================================
+   SMALL LAPTOP SCREENS
+========================================= */
+@media (min-width: 901px)
+and (max-height: 699px) {
+    .dla-exhibition-screen .dla-stage {
+        flex: none;
+        height: 340px;
+    }
+    .dla-exhibition-screen .dla-deck {
+        flex: none;
+        height: 350px;
+    }
+}
+/* =========================================
+   TABLET & MOBILE
+========================================= */
+@media (max-width: 900px) {
+    .dla-container {
+        width: 92%;
+    }
+    .dla-intro-screen {
+        min-height: 100svh;
+        height: auto;
+    }
+    .dla-intro-screen .dla-heading-title h2 {
+        font-size: 17vw;
+    }
+    .dla-exhibition-screen {
+        height: auto;
+        min-height: 100svh;
+    }
+    .dla-exhibition-screen .dla-deck {
+        flex-direction: column;
+    }
+    .dla-exhibition-screen .dla-card {
+        flex: none;
+        width: 100%;
+        height: 300px;
+    }
+    .dla-exhibition-screen .dla-card-title {
+        font-size: 34px;
+    }
+    .dla-exhibition-screen .dla-stage {
+        flex: none;
+        height: 380px;
+    }
+    .dla-exhibition-screen .dla-project-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .dla-browser {
+        top: 23%;
+        left: 5%;
+        width: 85%;
+        height: 53%;
+    }
+    .dla-phone {
+        width: 24%;
+        height: 50%;
+        right: 5%;
+        bottom: 10%;
+    }
+    .dla-layer {
+        top: 23%;
+        left: 5%;
+        width: 85%;
+        height: 53%;
+    }
+    .dla-screen-footer {
+        font-size: 7px;
+        letter-spacing: 0.5px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .dla-intro-scroll span:last-child {
+        animation: none;
+    }
+}
+/* =========================================
+   FINAL VIEWPORT FIT CORRECTION
+========================================= */
+@media (min-width: 901px) and (min-height: 700px) {
+    .dla-exhibition-screen {
+        box-sizing: border-box;
+        height: 100svh;
+        min-height: 100svh;
+        max-height: 100svh;
+        padding: 24px 0 16px;
+    }
+    .dla-exhibition-screen .dla-stage {
+        flex: 1 1 0;
+        height: 0;
+        min-height: 0;
+    }
+    .dla-exhibition-screen .dla-workbench {
+        flex: 1 1 0;
+        min-height: 0;
+    }
+    .dla-exhibition-screen .dla-archive {
+        flex: 1 1 0;
+        min-height: 0;
+    }
+    .dla-exhibition-screen .dla-deck {
+        flex: 1 1 0;
+        min-height: 0;
+    }
+    .dla-exhibition-screen .dla-card {
+        height: auto;
+        min-height: 0;
+        max-height: 100%;
+    }
+    .dla-project-info {
+        flex-shrink: 0;
+    }
+    .dla-screen-footer {
+        flex-shrink: 0;
+    }
+}
+/* Prevent hidden modes from occupying space */
+.digital-lab [hidden] {
+    display: none !important;
+}

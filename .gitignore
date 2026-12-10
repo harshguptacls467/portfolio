@@ -1,0 +1,27 @@
+node_modules/
+.venv/
+__pycache__/
+optimized-images/
+optimized-videos/
+dist-temp/
+.vercel/
+.env
+.env.*
+# Optimization scripts
+audit_assets.py
+audit_css.py
+cleanup_assets.py
+responsive_images.py
+optimize_images.py
+optimize_videos.py
+update_image_paths.py
+optimize_loading.py
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.pyc
+*.log

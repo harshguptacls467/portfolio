@@ -1,0 +1,213 @@
+/* =========================================
+   H•G — GLOBAL CUSTOM CURSOR
+========================================= */
+
+.hg-cursor {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 18px;
+    height: 18px;
+
+    z-index: 9999999;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    will-change: transform;
+
+}
+
+.hg-cursor-inner {
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 100%;
+    height: 100%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    border-radius: 50%;
+
+    background: #ed101b;
+    color: #e8e4da;
+
+    overflow: hidden;
+
+    transition:
+
+        width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+
+        height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+
+        background 0.3s ease,
+
+        color 0.3s ease;
+
+}
+
+.hg-cursor-label {
+
+    font-family: "DM Sans", sans-serif;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+
+    opacity: 0;
+
+    transform: translateY(8px);
+
+    transition:
+
+        opacity 0.25s ease,
+
+        transform 0.35s ease;
+
+}
+
+.hg-cursor-icon {
+
+    font-size: 23px;
+
+    line-height: 1;
+
+    opacity: 0;
+
+    transform: translateY(8px);
+
+    transition:
+
+        opacity 0.25s ease,
+
+        transform 0.35s ease;
+
+}
+
+
+/* =========================================
+   CURSOR — ACTIVE INTERACTION
+========================================= */
+
+.hg-cursor.is-expanded .hg-cursor-inner {
+
+    width: 82px;
+    height: 82px;
+
+}
+
+.hg-cursor.is-expanded .hg-cursor-label,
+.hg-cursor.is-expanded .hg-cursor-icon {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+/* =========================================
+   CURSOR — CLICK EFFECT
+========================================= */
+
+.hg-cursor.is-pressed .hg-cursor-inner {
+
+    scale: 0.78;
+
+}
+
+.hg-cursor-inner {
+
+    transition:
+
+        width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+
+        height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+
+        scale 0.2s ease,
+
+        background 0.3s ease,
+
+        color 0.3s ease;
+
+}
+
+
+/* =========================================
+   CONTRAST ON RED BACKGROUNDS
+========================================= */
+
+.hg-cursor.is-inverted .hg-cursor-inner {
+
+    background: #080808;
+
+    color: #e8e4da;
+
+}
+
+
+/* =========================================
+   HIDE NATIVE CURSOR ONLY WHEN INITIALIZED
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    html.hg-cursor-enabled,
+    html.hg-cursor-enabled body,
+    html.hg-cursor-enabled a,
+    html.hg-cursor-enabled button,
+    html.hg-cursor-enabled [role="button"],
+    html.hg-cursor-enabled [data-cursor],
+    html.hg-cursor-enabled .graphic-card,
+    html.hg-cursor-enabled .card-wheel,
+    html.hg-cursor-enabled .lab-portal {
+
+        cursor: none !important;
+
+    }
+
+    html.hg-cursor-enabled input,
+    html.hg-cursor-enabled textarea,
+    html.hg-cursor-enabled [contenteditable] {
+
+        cursor: text !important;
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE / REDUCED MOTION
+========================================= */
+
+@media (hover: none),
+       (pointer: coarse),
+       (prefers-reduced-motion: reduce) {
+
+    .hg-cursor {
+
+        display: none !important;
+
+    }
+
+}

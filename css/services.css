@@ -1,0 +1,1140 @@
+/* ==========================================
+   PORTFOLIO — THE FINAL CHAPTER
+========================================== */
+
+.portfolio-services,
+.portfolio-contact {
+
+    --ending-red: #ed101b;
+    --ending-black: #080808;
+    --ending-white: #f5f5f5;
+    --ending-cream: #e8e4da;
+
+    position: relative;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    font-family: "DM Sans", sans-serif;
+
+}
+
+.portfolio-services *,
+.portfolio-contact * {
+
+    box-sizing: border-box;
+
+}
+
+.ending-line {
+
+    overflow: hidden;
+
+}
+
+.ending-line h2 {
+
+    margin: 0;
+
+    font-family: "Anton", sans-serif;
+
+    font-weight: 400;
+
+    line-height: 0.94;
+
+    letter-spacing: -0.035em;
+
+}
+
+
+/* ==========================================
+   SERVICES — EDITORIAL EXHIBITION
+========================================== */
+
+.portfolio-services {
+
+    padding: 45px 5% 65px;
+
+    background: var(--ending-black);
+
+    color: var(--ending-white);
+
+    overflow: hidden;
+
+}
+
+
+/* TOP HEADER */
+
+.services-top,
+.services-bottom {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+}
+
+.services-top {
+
+    padding-bottom: 25px;
+
+    border-bottom: 1px solid #ffffff25;
+
+    color: #999;
+
+}
+
+
+/* ==========================================
+   SERVICES HEADING
+========================================== */
+
+.services-intro {
+
+    display: grid;
+
+    grid-template-columns: 1fr 240px;
+
+    gap: 40px;
+
+    align-items: end;
+
+    padding: 85px 0;
+
+}
+
+.services-title h2 {
+
+    font-size: clamp(65px, 10vw, 180px);
+
+}
+
+.services-title .services-accent {
+
+    color: var(--ending-red);
+
+}
+
+.services-intro-right {
+
+    padding-bottom: 8px;
+
+}
+
+.services-symbol {
+
+    display: inline-block;
+
+    font-size: 100px;
+
+    line-height: 1;
+
+    color: var(--ending-red);
+
+    margin-bottom: 30px;
+
+}
+
+.services-intro-right p {
+
+    color: #aaa;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    margin: 0;
+
+}
+
+
+/* ==========================================
+   SERVICES ACCORDION
+========================================== */
+
+.services-list {
+
+    width: 100%;
+
+}
+
+.service-item {
+
+    position: relative;
+
+    border-top: 1px solid #ffffff30;
+
+    transition: background 0.4s ease;
+
+}
+
+.service-item:last-child {
+
+    border-bottom: 1px solid #ffffff30;
+
+}
+
+
+/* REMOVE NATIVE MARKER */
+
+.service-trigger {
+
+    list-style: none;
+
+    cursor: pointer;
+
+}
+
+.service-trigger::-webkit-details-marker {
+
+    display: none;
+
+}
+
+
+/* SERVICE ROW */
+
+.service-trigger {
+
+    display: grid;
+
+    grid-template-columns:
+        65px minmax(0, 1fr) 200px 55px;
+
+    gap: 20px;
+
+    align-items: center;
+
+    min-height: 110px;
+
+    padding: 25px 20px;
+
+    transition:
+        color 0.35s ease,
+        background 0.35s ease;
+
+}
+
+.service-number {
+
+    font-size: 12px;
+
+    color: #888;
+
+    letter-spacing: 2px;
+
+}
+
+.service-trigger h3 {
+
+    font-size: clamp(24px, 3.3vw, 60px);
+
+    font-weight: 500;
+
+    letter-spacing: -0.045em;
+
+    line-height: 1.1;
+
+    margin: 0;
+
+}
+
+.service-category {
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: #999;
+
+}
+
+.service-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 50px;
+    height: 50px;
+
+    border: 1px solid #ffffff40;
+
+    border-radius: 50%;
+
+    font-size: 23px;
+
+    transition:
+        transform 0.45s ease,
+        background 0.35s ease;
+
+}
+
+
+/* ACTIVE SERVICE */
+
+.service-item[open] {
+
+    background: #141414;
+
+}
+
+.service-item[open] .service-trigger h3 {
+
+    color: var(--ending-red);
+
+}
+
+.service-item[open] .service-icon {
+
+    background: var(--ending-red);
+
+    color: #080808;
+
+    border-color: var(--ending-red);
+
+    transform: rotate(90deg);
+
+}
+
+@media (hover: hover) {
+
+    .service-trigger:hover {
+
+        background: #ffffff06;
+
+    }
+
+    .service-trigger:hover h3 {
+
+        color: var(--ending-red);
+
+    }
+
+}
+
+.service-trigger:focus-visible {
+
+    outline: 2px solid var(--ending-red);
+
+    outline-offset: -3px;
+
+}
+
+
+/* ==========================================
+   EXPANDED SERVICE CONTENT
+========================================== */
+
+.service-body {
+
+    display: grid;
+
+    grid-template-columns: 1.2fr 0.8fr;
+
+    gap: 50px;
+
+    align-items: center;
+
+    padding: 10px 6% 50px;
+
+}
+
+.service-copy p {
+
+    max-width: 520px;
+
+    margin: 0 0 25px;
+
+    font-size: clamp(17px, 1.8vw, 26px);
+
+    line-height: 1.5;
+
+    letter-spacing: -0.02em;
+
+    color: #bcbcbc;
+
+}
+
+.service-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+}
+
+.service-tags span {
+
+    padding: 9px 14px;
+
+    border: 1px solid #ffffff30;
+
+    border-radius: 50px;
+
+    font-size: 11px;
+
+    color: #ddd;
+
+}
+
+
+/* ==========================================
+   MINI CREATIVE ARTWORKS
+========================================== */
+
+.service-art {
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    height: 220px;
+
+    min-width: 0;
+
+    perspective: 1000px;
+
+    isolation: isolate;
+
+}
+
+
+/* GRAPHIC DESIGN */
+
+.graphic-paper {
+
+    width: 150px;
+    height: 170px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: var(--ending-cream);
+
+    color: #080808;
+
+    font-family: Georgia, serif;
+
+    font-size: 90px;
+
+    transform:
+        translateX(-35px) rotate(-12deg);
+
+    box-shadow: 0 15px 30px #0005;
+
+}
+
+.graphic-swatch {
+
+    position: absolute;
+
+    top: 55%;
+    left: 50%;
+
+    display: flex;
+
+    gap: 10px;
+
+    padding: 14px;
+
+    background: #080808;
+
+    border: 1px solid #ffffff20;
+
+    transform: rotate(12deg);
+
+}
+
+.graphic-swatch i,
+.brand-colors i {
+
+    width: 30px;
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+}
+
+.graphic-swatch i:nth-child(1),
+.brand-colors i:nth-child(1) {
+
+    background: #ed101b;
+
+}
+
+.graphic-swatch i:nth-child(2),
+.brand-colors i:nth-child(2) {
+
+    background: #f5f5f5;
+
+}
+
+.graphic-swatch i:nth-child(3),
+.brand-colors i:nth-child(3) {
+
+    background: #777;
+
+}
+
+
+/* UI UX MOCKUP */
+
+.ui-mockup {
+
+    width: 230px;
+
+    padding: 12px;
+
+    background: #e8e4da;
+
+    border: 5px solid #333;
+
+    border-radius: 6px;
+
+    transform:
+        rotateY(-15deg) rotateZ(-7deg);
+
+}
+
+.ui-mockup-nav {
+
+    width: 100%;
+
+    height: 8px;
+
+    margin-bottom: 10px;
+
+    background: #080808;
+
+}
+
+.ui-mockup-hero {
+
+    width: 100%;
+
+    height: 75px;
+
+    background: #ed101b;
+
+}
+
+.ui-mockup-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 6px;
+
+    margin-top: 8px;
+
+}
+
+.ui-mockup-grid i {
+
+    height: 32px;
+
+    border: 1px solid #080808;
+
+}
+
+.ui-mockup-phone {
+
+    position: absolute;
+
+    top: 35%;
+    left: 64%;
+
+    width: 72px;
+    height: 130px;
+
+    padding: 8px;
+
+    background: #e8e4da;
+
+    border: 5px solid #080808;
+
+    border-radius: 9px;
+
+    transform: rotate(12deg);
+
+    box-shadow: 0 10px 20px #0005;
+
+}
+
+.ui-mockup-phone i {
+
+    display: block;
+
+    height: 7px;
+
+    background: #080808;
+
+    margin-bottom: 7px;
+
+}
+
+.ui-mockup-phone i:first-child {
+
+    height: 45px;
+
+    background: #ed101b;
+
+}
+
+
+/* BRAND SYSTEM */
+
+.brand-sheet {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    width: 175px;
+    height: 190px;
+
+    padding: 15px;
+
+    background: #ed101b;
+
+    color: #080808;
+
+    transform: rotate(-8deg);
+
+}
+
+.brand-sheet>span {
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+
+}
+
+.brand-sheet strong {
+
+    font-size: 85px;
+
+    line-height: 1;
+
+    text-align: center;
+
+}
+
+.brand-colors {
+
+    display: flex;
+
+    gap: 6px;
+
+}
+
+.brand-colors i:first-child {
+
+    background: #080808;
+
+}
+
+
+/* CODE EDITOR */
+
+.service-code {
+
+    width: min(100%, 270px);
+
+    padding: 16px;
+
+    border: 1px solid #ffffff40;
+
+    background: #080808;
+
+    border-radius: 5px;
+
+    transform: rotate(5deg);
+
+}
+
+.service-code-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #ffffff20;
+
+    color: #888;
+
+    font-size: 10px;
+
+}
+
+.service-code pre {
+
+    margin: 14px 0 0;
+
+    font-size: 13px;
+
+    line-height: 1.3;
+
+    color: #eee;
+
+}
+
+.service-code em {
+
+    color: #ed101b;
+
+    font-style: normal;
+
+}
+
+
+/* MOTION GRAPH */
+
+.motion-art {
+
+    align-content: center;
+
+    gap: 15px;
+
+}
+
+.motion-art svg {
+
+    width: min(100%, 260px);
+
+}
+
+.motion-art>span {
+
+    font-family: monospace;
+
+    font-size: 12px;
+
+    color: #999;
+
+}
+
+
+/* SERVICES BOTTOM */
+
+.services-bottom {
+
+    padding-top: 30px;
+
+    color: #888;
+
+}
+
+.services-bottom a {
+
+    color: #f5f5f5;
+
+    text-decoration: none;
+
+}
+
+
+@media (max-width: 1024px) {
+    .services-intro {
+
+        grid-template-columns: 1fr 180px;
+
+        padding: 65px 0;
+
+    }
+
+    .service-trigger {
+
+        grid-template-columns:
+            40px minmax(0, 1fr) 45px;
+
+    }
+
+    .service-category {
+
+        display: none;
+
+    }
+
+    .service-body {
+
+        padding-left: 5%;
+        padding-right: 5%;
+
+        gap: 25px;
+
+    }
+
+}
+@media (max-width: 768px) {
+    .portfolio-services {
+
+        padding: 30px 5% 45px;
+
+    }
+
+    .services-top,
+    .services-bottom {
+
+        font-size: 8px;
+
+        letter-spacing: 1px;
+
+    }
+
+    .services-intro {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+        padding: 50px 0;
+
+    }
+
+    .services-title h2 {
+
+        font-size: 13vw;
+
+    }
+
+    .services-intro-right {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 20px;
+
+    }
+
+    .services-symbol {
+
+        margin: 0;
+
+        font-size: 65px;
+
+    }
+
+    .services-intro-right p {
+
+        font-size: 14px;
+
+    }
+
+    .service-trigger {
+
+        grid-template-columns:
+            25px minmax(0, 1fr) 35px;
+
+        gap: 12px;
+
+        min-height: 75px;
+
+        padding: 18px 5px;
+
+    }
+
+    .service-trigger h3 {
+
+        font-size: clamp(20px, 5.4vw, 35px);
+
+    }
+
+    .service-icon {
+
+        width: 35px;
+        height: 35px;
+
+        font-size: 18px;
+
+    }
+
+    .service-body {
+
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+
+        padding: 10px 15px 30px;
+
+    }
+
+    .service-art {
+
+        height: 190px;
+
+    }
+
+    .service-tags span {
+
+        font-size: 10px;
+
+    }
+
+    .services-bottom {
+
+        flex-direction: column;
+
+        align-items: start;
+
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+
+    .portfolio-services *,
+    .portfolio-contact * {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+/* =========================================
+   THE FINAL ACT — CINEMATIC MOTION
+========================================= */
+
+.portfolio-services,
+.portfolio-contact {
+    isolation: isolate;
+}
+
+.portfolio-services .ending-line,
+.portfolio-contact .ending-line {
+    overflow: hidden;
+    padding-bottom: 0.04em;
+}
+
+
+/* =========================================
+   INDIVIDUAL WORD ANIMATION
+========================================= */
+
+.film-word {
+    display: inline-block;
+    vertical-align: baseline;
+    white-space: nowrap;
+}
+
+.film-word-in,
+.film-word-out {
+    display: inline-block;
+    transform-origin: center bottom;
+}
+
+
+/* =========================================
+   CINEMATIC SCAN LINE
+========================================= */
+
+.film-scanline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+
+    height: 1px;
+
+    background: #ed101b;
+    box-shadow: 0 0 15px #ed101b80;
+
+    pointer-events: none;
+    transform-origin: left;
+
+    z-index: 5;
+}
+
+
+/* =========================================
+   SERVICE ROW — RED CURTAIN
+========================================= */
+
+.portfolio-services .service-trigger {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.portfolio-services .service-trigger::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: #ed101b;
+
+    transform: scaleY(0);
+    transform-origin: bottom;
+
+    transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+
+    z-index: -1;
+}
+
+.portfolio-services .service-trigger h3 {
+    transition:
+        color 0.35s ease,
+        transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-services .service-icon {
+    transition:
+        transform 0.5s ease,
+        background 0.4s ease,
+        color 0.4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .portfolio-services .service-trigger:hover::before {
+        transform: scaleY(1);
+    }
+
+    .portfolio-services .service-trigger:hover h3 {
+        transform: translateX(15px);
+        color: #080808;
+    }
+
+    .portfolio-services .service-trigger:hover :is(.service-number, .service-category) {
+        color: #080808;
+    }
+
+    .portfolio-services .service-trigger:hover .service-icon {
+        background: #080808;
+        color: #f5f5f5;
+        border-color: #080808;
+        transform: rotate(12deg);
+    }
+
+}
+
+.portfolio-services .service-item[open] .service-icon {
+    transform: rotate(90deg);
+}
+
+
+/* =========================================
+   FLOATING SERVICE ARTWORK
+========================================= */
+
+.film-service-preview {
+    --ending-red: #ed101b;
+    --ending-cream: #e8e4da;
+    --ending-black: #080808;
+    --ending-white: #f5f5f5;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 240px;
+    height: 205px;
+
+    padding: 10px;
+
+    background: #171717;
+    border: 1px solid #ffffff30;
+
+    box-shadow: 0 25px 80px #0008;
+
+    pointer-events: none;
+
+    opacity: 0;
+    visibility: hidden;
+
+    overflow: hidden;
+
+    z-index: 800;
+}
+
+.film-service-preview .service-art {
+    display: grid;
+    width: 100%;
+    height: 175px;
+    transform: scale(0.8);
+}
+
+.film-preview-label {
+    display: block;
+
+    font-family: monospace;
+    font-size: 9px;
+
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+
+/* =========================================
+   ARTWORK DEPTH
+========================================= */
+
+.portfolio-services .service-body {
+    overflow: hidden;
+    perspective: 1200px;
+}
+
+.portfolio-services .service-art {
+    transform-origin: center;
+}
+
+
+@media (max-width: 768px) {
+    .film-service-preview {
+        display: none;
+    }
+
+}
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .film-word-in,
+    .film-word-out {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        filter: none !important;
+    }
+
+    .film-contact-overlay,
+    .film-return-curtain,
+    .film-service-preview,
+    .film-scanline {
+        display: none !important;
+    }
+
+    .portfolio-services .service-trigger *,
+    .portfolio-contact * {
+        transition: none !important;
+    }
+
+}

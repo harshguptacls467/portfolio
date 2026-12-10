@@ -1,0 +1,624 @@
+/* =========================================
+   THE ANATOMY OF AN IDEA
+========================================= */
+
+.creator-story {
+    --creator-red: #ed101b;
+    --creator-black: #080808;
+    --creator-white: #f5f5f5;
+
+    width: 100%;
+    position: relative;
+
+    background: #080808;
+    color: #f5f5f5;
+}
+
+.creator-story *,
+.creator-story *::before,
+.creator-story *::after {
+    box-sizing: border-box;
+}
+
+.creator-story button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.creator-story h2,
+.creator-story h3,
+.creator-story p {
+    margin: 0;
+}
+
+.creator-story button:focus-visible,
+.creator-story a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+}
+
+
+/* =========================================
+   SCENE 01 — CREATOR REVEAL
+========================================= */
+
+.creator-reveal {
+    position: relative;
+    width: 100%;
+}
+
+.creator-stage {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.creator-identity {
+    position: absolute;
+    inset: 0;
+    background: #ed101b;
+    color: #080808;
+    overflow: hidden;
+}
+
+.creator-top,
+.creator-bottom {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    z-index: 10;
+}
+
+.creator-top {
+    top: 4%;
+}
+
+.creator-bottom {
+    bottom: 4%;
+}
+
+.creator-name {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 100%;
+
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.creator-name h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(120px, 26vw, 460px);
+    font-weight: 400;
+    line-height: 0.86;
+    letter-spacing: -0.04em;
+}
+
+.creator-name h2:last-child {
+    color: #f5f5f5;
+}
+
+.creator-portrait {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+
+    width: min(46vw, 650px);
+    height: 88%;
+
+    transform: translateX(-50%);
+    z-index: 4;
+}
+
+.creator-portrait img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: bottom;
+
+    pointer-events: none;
+}
+
+.creator-person {
+    z-index: 3;
+}
+
+.creator-ghost {
+    z-index: 1;
+}
+
+.ghost-left {
+    filter: brightness(0);
+    opacity: 0.65;
+    transform: translateX(-25%);
+}
+
+.ghost-right {
+    filter: grayscale(1) brightness(0) invert(1);
+
+    opacity: 0.6;
+    transform: translateX(25%);
+}
+
+.creator-note {
+    position: absolute;
+
+    font-family: 'Caveat', cursive;
+    font-size: clamp(22px, 3vw, 50px);
+
+    z-index: 8;
+}
+
+.note-left {
+    left: 8%;
+    top: 35%;
+    transform: rotate(-12deg);
+}
+
+.note-right {
+    right: 5%;
+    bottom: 15%;
+    transform: rotate(8deg);
+}
+
+.creator-role {
+    position: absolute;
+    top: 60%;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    z-index: 7;
+}
+
+.creator-role div {
+    width: 7vw;
+    height: 1px;
+    background: #080808;
+}
+
+.role-left {
+    left: 5%;
+}
+
+.role-right {
+    right: 5%;
+}
+
+
+/* =========================================
+   TORN SCREEN
+========================================= */
+
+.creator-paper {
+    position: absolute;
+    left: 0;
+    right: 0;
+
+    height: 55%;
+    background: #080808;
+    color: #f5f5f5;
+
+    display: flex;
+    justify-content: center;
+
+    z-index: 20;
+    will-change: transform;
+}
+
+.creator-paper h2 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: clamp(65px, 15vw, 260px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+}
+
+.paper-top {
+    top: 0;
+    align-items: flex-end;
+    padding-bottom: 7vh;
+
+    clip-path: polygon(0 0, 100% 0,
+            100% 89%, 96% 93%,
+            91% 87%, 86% 95%,
+            80% 89%, 75% 97%,
+            70% 90%, 65% 98%,
+            60% 88%, 55% 96%,
+            50% 89%, 45% 100%,
+            40% 91%, 35% 96%,
+            30% 87%, 25% 95%,
+            20% 88%, 15% 97%,
+            10% 90%, 5% 95%,
+            0 89%);
+}
+
+.paper-bottom {
+    bottom: 0;
+    align-items: flex-start;
+    padding-top: 7vh;
+
+    clip-path: polygon(0 10%, 5% 5%,
+            10% 10%, 15% 3%,
+            20% 12%, 25% 5%,
+            30% 13%, 35% 4%,
+            40% 9%, 45% 0%,
+            50% 11%, 55% 4%,
+            60% 12%, 65% 2%,
+            70% 10%, 75% 3%,
+            80% 11%, 85% 5%,
+            90% 13%, 95% 7%,
+            100% 11%, 100% 100%,
+            0 100%);
+}
+
+.creator-tape {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: max-content;
+    padding: 12px 35px;
+
+    background: #ed101b;
+    color: #080808;
+
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(22px, 4vw, 65px);
+
+    transform: translate(-50%, -50%) rotate(-9deg);
+
+    z-index: 25;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .creator-stage {
+        height: 90svh;
+    }
+
+    .creator-name {
+        top: 38%;
+    }
+
+    .creator-name h2 {
+        font-size: 29vw;
+    }
+
+    .creator-portrait {
+        width: 85%;
+        height: 70%;
+    }
+
+    .creator-role {
+        display: none;
+    }
+
+    .creator-top,
+    .creator-bottom {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .note-left {
+        left: 5%;
+        top: 50%;
+    }
+
+    .note-right {
+        right: 4%;
+        bottom: 12%;
+    }
+
+    .creator-paper h2 {
+        font-size: 16vw;
+    }
+
+    .creator-tape {
+        font-size: 6vw;
+        padding: 12px 20px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .creator-paper,
+    .creator-tape {
+        display: none;
+    }
+
+    .creator-ghost {
+        display: none;
+    }
+
+    .creator-story *,
+    .creator-story *::before,
+    .creator-story *::after {
+        transition: none !important;
+    }
+
+}
+
+/* =========================================
+   STACKED SECTION TRANSITION
+========================================= */
+/* =========================================
+   CINEMATIC CURTAIN SCROLL TRANSITION
+========================================= */
+
+.creator-story {
+    position: relative;
+    width: 100%;
+    isolation: isolate;
+    overflow: visible;
+    background: #080808;
+}
+
+
+/* SECTION BASE */
+
+.creator-story>section {
+    position: relative;
+    width: 100%;
+}
+
+
+/* GSAP PIN SPACER */
+
+.creator-story>.pin-spacer {
+    isolation: isolate;
+}
+
+
+/* SECTION STACKING ORDER */
+
+.creator-reveal {
+    z-index: 1;
+}
+
+.reality-section {
+    position: relative;
+    z-index: 2;
+    background: #080808;
+}
+
+.creator-os {
+    position: relative;
+    z-index: 3;
+    background: #080808;
+}
+
+.creator-artboard {
+    position: relative;
+    z-index: 4;
+    background: #e8e4da;
+}
+
+
+/* INDEPENDENT CONTENT ANIMATION LAYER */
+
+.creator-curtain-content {
+    position: relative;
+    width: 100%;
+    transform-origin: center bottom;
+    backface-visibility: hidden;
+}
+
+
+/* SMOOTH DEPTH SHADOW */
+
+.reality-section,
+.creator-os,
+.creator-artboard {
+    box-shadow: 0 -25px 60px rgba(0, 0, 0, 0.25);
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .reality-section,
+    .creator-os,
+    .creator-artboard {
+        box-shadow: none;
+    }
+
+    .creator-curtain-content {
+        transform: none;
+        filter: none;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .creator-curtain-content {
+        transform: none !important;
+        filter: none !important;
+    }
+
+    .reality-section,
+    .creator-os,
+    .creator-artboard {
+        box-shadow: none;
+    }
+
+}
+
+#soundToggle {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 999999;
+
+    width: 38px;
+    height: 38px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #080808;
+    color: #ffffff;
+
+    border: 1px solid #ffffff40;
+    border-radius: 50%;
+
+    font-size: 17px;
+    cursor: pointer;
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    backdrop-filter: blur(10px);
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+#soundToggle:hover {
+    transform: scale(1.12);
+}
+
+#soundToggle[aria-pressed="true"] {
+    background: #ed101b;
+    border-color: #ed101b;
+}
+
+@media (max-width: 768px) {
+    #soundToggle {
+        bottom: 15px;
+        right: 15px;
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+}
+#soundToggle {
+
+    position: fixed;
+
+    bottom: 25px;
+    right: 25px;
+
+    z-index: 999999;
+
+    width: 40px;
+    height: 40px;
+
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #080808;
+    color: #ffffff;
+
+    border: 1px solid #ffffff50;
+    border-radius: 50%;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    /* Hidden initially */
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(15px) scale(0.8);
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease,
+        transform 0.35s ease,
+        background 0.3s ease;
+}
+
+
+/* Visible during reveal only */
+
+#soundToggle.sound-visible {
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0) scale(1);
+}
+
+
+/* Sound enabled */
+
+#soundToggle[aria-pressed="true"] {
+
+    background: #ed101b;
+
+}
+
+
+/* Hover */
+
+#soundToggle.sound-visible:hover {
+
+    transform: scale(1.12);
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    #soundToggle {
+
+        bottom: 18px;
+        right: 18px;
+
+        width: 36px;
+        height: 36px;
+
+        font-size: 16px;
+
+    }
+
+}

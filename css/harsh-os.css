@@ -1,0 +1,535 @@
+/* =========================================
+   SCENE 03 — HARSH OS
+========================================= */
+
+.creator-os {
+    padding: 100px 5% 60px;
+    background: #080808;
+}
+
+.os-heading {
+    margin-bottom: 50px;
+}
+
+.os-heading>span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #aaa;
+}
+
+.os-heading h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(70px, 14vw, 220px);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+
+    margin: 20px 0;
+}
+
+.os-heading h2 span {
+    color: #ed101b;
+}
+
+.os-heading p {
+    font-size: clamp(16px, 2vw, 25px);
+    color: #aaa;
+}
+
+.os-desktop {
+    position: relative;
+
+    width: 100%;
+    height: 80svh;
+    min-height: 560px;
+
+    background:
+        radial-gradient(ellipse at center,
+            #341013,
+            #111111 70%);
+
+    border: 1px solid #ffffff30;
+    border-radius: 12px;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
+/* DESKTOP TOP BAR */
+
+.os-topbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 40px;
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #ffffff08;
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid #ffffff15;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    z-index: 10;
+}
+
+.os-status {
+    color: #ff777d;
+}
+
+
+/* DESKTOP WALLPAPER */
+
+.os-wallpaper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.os-wallpaper h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(100px, 23vw, 380px);
+    font-weight: 400;
+    line-height: 0.8;
+
+    color: #ffffff09;
+}
+
+.os-wallpaper span {
+    display: block;
+    margin-top: 30px;
+
+    color: #ffffff40;
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+
+/* DESKTOP FOLDERS */
+
+.os-folders {
+    position: absolute;
+    top: 70px;
+    left: 25px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    z-index: 5;
+}
+
+.os-folder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    width: 95px;
+    padding: 8px;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    background: transparent;
+    color: #f5f5f5;
+
+    font-size: 11px;
+
+    transition:
+        background 0.3s,
+        transform 0.3s;
+}
+
+.os-folder:hover,
+.os-folder.active {
+    background: #ffffff10;
+    border-color: #ffffff20;
+}
+
+.os-folder:hover {
+    transform: translateY(-4px);
+}
+
+.os-folder-icon {
+    position: relative;
+    width: 55px;
+    height: 40px;
+
+    background: #ed101b;
+    border-radius: 4px;
+
+    box-shadow: 0 5px 15px #0004;
+}
+
+.os-folder-icon::before {
+    content: "";
+
+    position: absolute;
+    top: -7px;
+    left: 0;
+
+    width: 25px;
+    height: 10px;
+
+    background: #ed101b;
+    border-radius: 4px 4px 0 0;
+}
+
+.os-folder-icon::after {
+    content: "";
+
+    position: absolute;
+    inset: 7px 0 0;
+
+    background: #ff444d;
+    border-radius: 4px;
+}
+
+
+/* OS WINDOW */
+
+.os-window {
+    position: absolute;
+    top: 18%;
+    left: 25%;
+
+    width: 62%;
+    max-width: 800px;
+
+    background: #151515;
+    border: 1px solid #ffffff30;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 30px 100px #000a;
+    z-index: 20;
+}
+
+.os-window[hidden] {
+    display: none;
+}
+
+.os-window.maximized {
+    top: 50px !important;
+    left: 10px !important;
+
+    width: calc(100% - 20px);
+    max-width: none;
+
+    height: calc(100% - 130px);
+}
+
+.os-window-bar {
+    height: 45px;
+    padding: 0 15px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #252525;
+    border-bottom: 1px solid #ffffff10;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #aaa;
+
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.os-window-bar:active {
+    cursor: grabbing;
+}
+
+.os-window-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.os-window-controls button {
+    width: 16px;
+    height: 16px;
+
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+}
+
+.os-close {
+    background: #ed101b;
+}
+
+.os-minimize {
+    background: #d8b45c;
+}
+
+.os-maximize {
+    background: #69a879;
+}
+
+.os-window-content {
+    padding: clamp(25px, 5vw, 70px);
+
+    max-height: 48svh;
+    overflow-y: auto;
+}
+
+.os-file-number {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #ff777d;
+}
+
+.os-window-content h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(35px, 5vw, 80px);
+    font-weight: 400;
+    line-height: 1;
+
+    margin: 20px 0;
+}
+
+.os-file-description {
+    font-size: clamp(14px, 1.4vw, 20px);
+    line-height: 1.7;
+    color: #bbb;
+}
+
+.os-file-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 30px;
+}
+
+.os-file-tags span {
+    padding: 8px 14px;
+
+    border: 1px solid #ffffff30;
+    border-radius: 50px;
+
+    font-size: 10px;
+    color: #ddd;
+}
+
+
+/* DESKTOP DOCK */
+
+.os-dock {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 15px;
+
+    background: #ffffff10;
+    backdrop-filter: blur(20px);
+
+    border: 1px solid #ffffff20;
+    border-radius: 15px;
+
+    transform: translateX(-50%);
+    z-index: 25;
+}
+
+.os-dock button {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    background: #ed101b;
+    color: #080808;
+
+    border: 0;
+    border-radius: 10px;
+
+    font-family: 'Anton', sans-serif;
+    font-size: 20px;
+
+    transition:
+        transform 0.4s cubic-bezier(.22, 1, .36, 1);
+}
+
+.os-dock button:hover {
+    transform: translateY(-12px) scale(1.15);
+}
+
+.os-caption {
+    display: flex;
+    justify-content: space-between;
+
+    padding-top: 20px;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+
+
+@media (max-width: 768px) {
+    .creator-os {
+        padding: 70px 4% 40px;
+    }
+
+    .os-desktop {
+        height: 80svh;
+        min-height: 560px;
+    }
+
+    .os-folders {
+        top: 60px;
+        left: 10px;
+        right: 10px;
+
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .os-folder {
+        width: 65px;
+        font-size: 9px;
+    }
+
+    .os-folder-icon {
+        width: 40px;
+        height: 30px;
+    }
+
+    .os-window {
+        top: 33%;
+        left: 5%;
+
+        width: 90%;
+    }
+
+    .os-window-content {
+        padding: 25px;
+        max-height: 35svh;
+    }
+
+    .os-topbar {
+        font-size: 8px;
+        letter-spacing: 1px;
+        padding: 0 10px;
+    }
+
+    .os-dock {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .os-dock button {
+        width: 42px;
+        height: 42px;
+        font-size: 16px;
+    }
+
+    .os-caption {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
+
+.creator-os {
+    position: relative;
+    z-index: 3;
+    background: #080808;
+}
+
+.creator-os { box-shadow: 0 -25px 60px rgba(0, 0, 0, 0.25); }
+@media (max-width: 768px), (prefers-reduced-motion: reduce) { .creator-os { box-shadow: none; } }
+
+/* =========================================
+   HARSH OS — CINEMATIC MOTION
+========================================= */
+
+.creator-os {
+    filter: none;
+    perspective: 1600px;
+}
+
+.creator-os .os-heading h2 {
+    overflow: visible;
+}
+
+.os-film-word {
+    display: inline-block;
+    white-space: nowrap;
+    vertical-align: baseline;
+}
+
+.os-film-in,
+.os-film-out {
+    display: inline-block;
+    transform-origin: center bottom;
+}
+
+.creator-os .os-desktop {
+    transform-origin: center center;
+    backface-visibility: hidden;
+}
+
+/* Dark scrollbar inside OS window */
+
+.creator-os .os-window-content {
+    scrollbar-width: thin;
+    scrollbar-color: #ed101b #161616;
+}
+
+.creator-os .os-window-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.creator-os .os-window-content::-webkit-scrollbar-track {
+    background: #161616;
+}
+
+.creator-os .os-window-content::-webkit-scrollbar-thumb {
+    background: #ed101b;
+    border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .os-film-in,
+    .os-film-out {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+    }
+
+}
+.os-motion-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    transform-origin: center center;
+}
+
+.os-motion-wrapper { backface-visibility: hidden; }

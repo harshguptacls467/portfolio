@@ -1,0 +1,1041 @@
+/* =========================================
+   PROFESSIONAL JOURNEY
+========================================= */
+
+.professional-journey {
+
+    --pj-black: #080808;
+    --pj-red: #ed101b;
+    --pj-cream: #e8e4da;
+
+    position: relative;
+
+    width: 100%;
+
+    padding: 55px 0 35px;
+
+    background: var(--pj-black);
+    color: var(--pj-cream);
+
+    font-family: "DM Sans", sans-serif;
+
+    overflow: hidden;
+
+}
+
+.pj-container {
+
+    width: 90%;
+    max-width: 1600px;
+
+    margin-inline: auto;
+
+}
+
+
+/* =========================================
+   TOP EDITORIAL BAR
+========================================= */
+
+.pj-top {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #333;
+
+    font-size: 11px;
+    letter-spacing: 0.12em;
+
+}
+
+.pj-top span:first-child {
+
+    color: var(--pj-red);
+
+}
+
+.pj-top span:last-child {
+
+    color: #888;
+
+}
+
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
+.pj-heading {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    gap: 35px;
+
+    padding: 100px 0 85px;
+
+}
+
+.pj-heading-content {
+
+    min-width: 0;
+
+}
+
+.pj-eyebrow {
+
+    display: block;
+
+    margin-bottom: 18px;
+
+    font-size: 11px;
+    letter-spacing: 0.15em;
+
+    color: #888;
+
+}
+
+.pj-heading h2 {
+
+    margin: 0;
+
+    font-family: "Anton", sans-serif;
+    font-size: clamp(65px, 11vw, 185px);
+    font-weight: 400;
+
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+
+}
+
+.pj-title-line {
+
+    display: block;
+
+    overflow: hidden;
+
+    padding-bottom: 0.05em;
+
+}
+
+.pj-title-line > span {
+
+    display: block;
+
+}
+
+.pj-red {
+
+    color: var(--pj-red);
+
+}
+
+
+/* SIDE TYPOGRAPHY */
+
+.pj-heading-side {
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    flex-shrink: 0;
+
+    width: 190px;
+
+    padding-bottom: 10px;
+
+}
+
+.pj-star {
+
+    display: inline-block;
+
+    font-size: 95px;
+    line-height: 1;
+
+    color: var(--pj-red);
+
+}
+
+.pj-heading-side p {
+
+    margin: 25px 0 10px;
+
+    color: #999;
+
+    font-size: 16px;
+    line-height: 1.6;
+
+}
+
+.pj-handwritten {
+
+    color: var(--pj-cream);
+
+    font-family: "Caveat", cursive;
+
+    font-size: 28px;
+
+    transform: rotate(-5deg);
+
+}
+
+
+/* =========================================
+   EXPERIENCE ROWS
+========================================= */
+
+.pj-experiences {
+
+    border-top: 1px solid #333;
+
+}
+
+.pj-experience {
+
+    position: relative;
+
+    border-bottom: 1px solid #333;
+
+}
+
+.pj-experience-toggle {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: 85px minmax(0, 1fr) 65px;
+
+    align-items: center;
+
+    gap: 30px;
+
+    width: 100%;
+
+    padding: 42px 20px;
+
+    border: none;
+
+    background: transparent;
+    color: var(--pj-cream);
+
+    text-align: left;
+
+    font-family: "DM Sans", sans-serif;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background 0.35s ease,
+        padding 0.5s ease;
+
+}
+
+.pj-experience-toggle:hover {
+
+    background: #111;
+
+    padding-inline: 32px;
+
+}
+
+.pj-number {
+
+    align-self: start;
+
+    color: var(--pj-red);
+
+    font-family: "Anton", sans-serif;
+
+    font-size: 40px;
+    line-height: 1;
+
+}
+
+
+/* ORGANISATION INFORMATION */
+
+.pj-experience-identity {
+
+    min-width: 0;
+
+}
+
+.pj-category {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: #888;
+
+    font-size: 10px;
+    letter-spacing: 0.12em;
+
+}
+
+.pj-experience-identity h3 {
+
+    margin: 0 0 12px;
+
+    font-family: "Anton", sans-serif;
+    font-size: clamp(32px, 4.5vw, 75px);
+
+    font-weight: 400;
+
+    line-height: 1.08;
+
+    transition: color 0.35s ease;
+
+}
+
+.pj-role {
+
+    display: block;
+
+    color: #aaa;
+
+    font-size: 15px;
+    line-height: 1.5;
+
+}
+
+.pj-experience-toggle:hover h3 {
+
+    color: var(--pj-red);
+
+}
+
+
+/* EXPAND BUTTON */
+
+.pj-experience-arrow {
+
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+
+    border: 1px solid #444;
+    border-radius: 50%;
+
+    color: var(--pj-cream);
+
+    transition:
+        background 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease;
+
+}
+
+.pj-experience-arrow svg {
+
+    width: 23px;
+    height: 23px;
+
+}
+
+.pj-experience-toggle:hover
+.pj-experience-arrow,
+
+.pj-experience.is-expanded
+.pj-experience-arrow {
+
+    background: var(--pj-cream);
+
+    color: var(--pj-black);
+
+    border-color: var(--pj-cream);
+
+}
+
+.pj-plus-line {
+
+    transform-origin: center;
+
+    transition:
+        transform 0.35s ease,
+        opacity 0.35s ease;
+
+}
+
+.pj-experience.is-expanded .pj-plus-line {
+
+    transform: rotate(90deg);
+    opacity: 0;
+
+}
+
+
+/* =========================================
+   EXPANDABLE CONTENT
+========================================= */
+
+.pj-experience-content {
+
+    overflow: hidden;
+
+}
+
+.pj-experience-content[hidden] {
+
+    display: none !important;
+
+}
+
+.pj-content-inner {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 70px;
+
+    padding: 10px 85px 45px 135px;
+
+}
+
+.pj-small-label {
+
+    display: block;
+
+    margin-bottom: 20px;
+
+    color: var(--pj-red);
+
+    font-size: 10px;
+    letter-spacing: 0.14em;
+
+}
+
+.pj-experience-overview > p {
+
+    margin: 0;
+
+    color: #aaa;
+
+    font-size: 16px;
+    line-height: 1.8;
+
+}
+
+
+/* RESPONSIBILITIES */
+
+.pj-responsibility {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 15px;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid #292929;
+
+}
+
+.pj-responsibility > span {
+
+    color: var(--pj-red);
+
+    font-size: 11px;
+
+    margin-top: 3px;
+
+}
+
+.pj-responsibility p {
+
+    margin: 0;
+
+    color: var(--pj-cream);
+
+    font-size: 14px;
+    line-height: 1.5;
+
+}
+
+
+/* TAGS */
+
+.pj-tags {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 25px;
+
+}
+
+.pj-tags span {
+
+    padding: 8px 14px;
+
+    border: 1px solid #444;
+
+    border-radius: 30px;
+
+    color: #aaa;
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================
+   RESUME FEATURE CARD
+========================================= */
+
+.pj-resume {
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-end;
+
+    gap: 30px;
+
+    min-height: 380px;
+
+    margin-top: 85px;
+
+    padding: 50px;
+
+    background: var(--pj-cream);
+    color: var(--pj-black);
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+}
+
+
+/* LARGE BACKGROUND TYPOGRAPHY */
+
+.pj-resume-watermark {
+
+    position: absolute;
+
+    right: -2%;
+    bottom: -38%;
+
+    color: #080808;
+
+    opacity: 0.045;
+
+    font-family: "Anton", sans-serif;
+
+    font-size: clamp(300px, 55vw, 800px);
+
+    line-height: 1;
+
+    pointer-events: none;
+
+}
+
+
+/* RESUME CONTENT */
+
+.pj-resume-content {
+
+    position: relative;
+    z-index: 2;
+
+}
+
+.pj-resume-label {
+
+    display: block;
+
+    margin-bottom: 24px;
+
+    font-size: 11px;
+
+    color: #555;
+
+    letter-spacing: 0.1em;
+
+}
+
+.pj-resume-content h3 {
+
+    font-family: "Anton", sans-serif;
+
+    font-weight: 400;
+
+    font-size: clamp(50px, 7vw, 115px);
+
+    line-height: 0.98;
+
+    letter-spacing: -0.02em;
+
+    margin: 0 0 24px;
+
+}
+
+.pj-resume-content p {
+
+    max-width: 440px;
+
+    color: #555;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    margin: 0 0 25px;
+
+}
+
+
+/* RESUME BUTTONS */
+
+.pj-resume-actions {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.pj-resume-view,
+.pj-resume-download {
+
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 25px;
+
+    height: 50px;
+
+    border: 1px solid #080808;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+
+    text-decoration: none;
+
+    box-sizing: border-box;
+
+    transition:
+        background 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease;
+
+}
+
+.pj-resume-view {
+
+    padding: 0 20px;
+
+    background: #080808;
+    color: #e8e4da;
+
+}
+
+.pj-resume-view > span {
+
+    font-size: 21px;
+
+    transition: transform 0.35s ease;
+
+}
+
+.pj-resume-view:hover {
+
+    background: var(--pj-red);
+    border-color: var(--pj-red);
+
+    color: #fff;
+
+}
+
+.pj-resume-view:hover > span {
+
+    transform: translate(3px, -3px);
+
+}
+
+.pj-resume-download {
+
+    width: 50px;
+
+    background: transparent;
+    color: #080808;
+
+}
+
+.pj-resume-download svg {
+
+    width: 21px;
+    height: 21px;
+
+}
+
+.pj-resume-download:hover {
+
+    background: #080808;
+    color: #e8e4da;
+
+}
+
+
+/* RESUME DECORATION */
+
+.pj-resume-decoration {
+
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 25px;
+
+    pointer-events: none;
+
+}
+
+.pj-resume-decoration > span {
+
+    display: inline-block;
+
+    font-size: clamp(80px, 15vw, 220px);
+
+    line-height: 1;
+
+    color: var(--pj-red);
+
+}
+
+.pj-resume-decoration small {
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+
+    line-height: 1.6;
+
+    text-align: right;
+
+}
+
+
+/* =========================================
+   SECTION FOOTER
+========================================= */
+
+.pj-footer {
+
+    display: flex;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-top: 30px;
+
+    color: #777;
+
+    font-size: 10px;
+
+    letter-spacing: 0.1em;
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.pj-experience-toggle:focus-visible {
+
+    outline: 2px solid var(--pj-cream);
+
+    outline-offset: -4px;
+
+}
+
+.pj-resume a:focus-visible {
+
+    outline: 2px solid var(--pj-black);
+
+    outline-offset: 4px;
+
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .pj-heading-side {
+
+        width: 145px;
+
+    }
+
+    .pj-star {
+
+        font-size: 75px;
+
+    }
+
+    .pj-content-inner {
+
+        gap: 35px;
+
+        padding-left: 80px;
+        padding-right: 30px;
+
+    }
+
+    .pj-experience-toggle {
+
+        grid-template-columns:
+            50px minmax(0, 1fr) 55px;
+
+        gap: 20px;
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .professional-journey {
+
+        padding: 30px 0;
+
+    }
+
+    .pj-top {
+
+        font-size: 8px;
+
+        letter-spacing: 0.05em;
+
+    }
+
+    .pj-heading {
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 60px 0 45px;
+
+        gap: 20px;
+
+    }
+
+    .pj-heading h2 {
+
+        font-size: clamp(45px, 11vw, 85px);
+
+    }
+
+    .pj-heading-side {
+
+        flex-direction: row;
+
+        align-items: center;
+
+        gap: 15px;
+
+        width: 100%;
+
+    }
+
+    .pj-star {
+
+        font-size: 45px;
+
+    }
+
+    .pj-heading-side p {
+
+        font-size: 13px;
+
+        margin: 0;
+
+    }
+
+    .pj-handwritten {
+
+        display: none;
+
+    }
+
+    .pj-experience-toggle {
+
+        grid-template-columns:
+            28px minmax(0, 1fr) 38px;
+
+        gap: 12px;
+
+        padding: 28px 0;
+
+    }
+
+    .pj-experience-toggle:hover {
+
+        padding-inline: 0;
+
+    }
+
+    .pj-number {
+
+        font-size: 24px;
+
+    }
+
+    .pj-category {
+
+        font-size: 8px;
+
+        margin-bottom: 9px;
+
+    }
+
+    .pj-experience-identity h3 {
+
+        font-size: clamp(28px, 7vw, 45px);
+
+    }
+
+    .pj-role {
+
+        font-size: 12px;
+
+    }
+
+    .pj-experience-arrow {
+
+        width: 36px;
+        height: 36px;
+
+    }
+
+    .pj-experience-arrow svg {
+
+        width: 17px;
+        height: 17px;
+
+    }
+
+    .pj-content-inner {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+        padding: 10px 0 30px 40px;
+
+    }
+
+    .pj-experience-overview > p {
+
+        font-size: 14px;
+
+    }
+
+    .pj-responsibility p {
+
+        font-size: 13px;
+
+    }
+
+    .pj-resume {
+
+        min-height: auto;
+
+        margin-top: 45px;
+
+        padding: 30px 22px;
+
+    }
+
+    .pj-resume-content h3 {
+
+        font-size: clamp(42px, 11vw, 75px);
+
+    }
+
+    .pj-resume-label {
+
+        font-size: 9px;
+
+    }
+
+    .pj-resume-content p {
+
+        font-size: 13px;
+
+    }
+
+    .pj-resume-decoration {
+
+        position: absolute;
+
+        right: 10px;
+        bottom: 15px;
+
+        opacity: 0.2;
+
+    }
+
+    .pj-resume-decoration small {
+
+        display: none;
+
+    }
+
+    .pj-footer {
+
+        font-size: 8px;
+
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .professional-journey * {
+
+        transition: none !important;
+
+    }
+
+}

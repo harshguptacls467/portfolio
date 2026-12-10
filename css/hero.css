@@ -1,0 +1,346 @@
+/* PERFECTLY IMPERFECT — independent hero skin. Load after museum.css. */
+#home.pi-home {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #080808;
+    isolation: isolate;
+}
+
+/* Keep legacy nodes for landing.js selectors; do not hide or alter #hgMenu. */
+#home.pi-home> :is(.museum-environment, .museum-portal, .hero-content, .museum-footer, .museum-transition) {
+    display: none !important;
+}
+
+#home .pi-hero {
+    --px: 50%;
+    --py: 50%;
+    --red: #ed101b;
+    --cream: #e8e4da;
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--cream);
+    background: #080808;
+    font-family: 'DM Sans', sans-serif;
+}
+
+#home .pi-hero * {
+    box-sizing: border-box;
+}
+
+#home .pi-grid,
+#home .pi-glow,
+#home .pi-frame {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#home .pi-grid {
+    background-image: linear-gradient(#ffffff10 1px, transparent 1px), linear-gradient(90deg, #ffffff10 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 78% 70% at var(--px) var(--py), #000 0%, transparent 82%);
+    opacity: .7;
+}
+
+#home .pi-glow {
+    background: radial-gradient(ellipse 480px 350px at var(--px) var(--py), #ed101b25, transparent 80%);
+}
+
+#home .pi-frame {
+    inset: 13% 5% 10%;
+    border: 1px solid #ffffff13;
+}
+
+#home .pi-frame i {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border: 1px solid #ffffff50;
+    background: #080808;
+}
+
+#home .pi-frame i:nth-child(1) {
+    top: -5px;
+    left: -5px
+}
+
+#home .pi-frame i:nth-child(2) {
+    top: -5px;
+    right: -5px
+}
+
+#home .pi-frame i:nth-child(3) {
+    bottom: -5px;
+    left: -5px
+}
+
+#home .pi-frame i:nth-child(4) {
+    bottom: -5px;
+    right: -5px
+}
+
+#home .pi-content {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 1100px);
+    text-align: center;
+    padding: 0 12px;
+}
+
+#home .pi-kicker {
+    color: var(--red);
+    font-size: clamp(9px, .85vw, 12px);
+    letter-spacing: .25em;
+    margin: 0 0 28px;
+}
+
+#home .pi-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(50px, 8.2vw, 144px);
+    line-height: 1.02;
+    letter-spacing: -.075em;
+    font-weight: 600;
+    margin: 0;
+    color: var(--cream);
+    text-transform: none;
+}
+
+#home .pi-mask {
+    display: block;
+    overflow: hidden;
+    padding: 0 .12em .08em;
+}
+
+#home .pi-line {
+    display: block;
+    position: relative;
+}
+
+#home .pi-accent {
+    color: var(--red);
+    font-weight: 700;
+    cursor: crosshair;
+}
+
+#home .pi-accent::after {
+    content: 'differently.';
+    position: absolute;
+    inset: 0;
+    color: var(--cream);
+    pointer-events: none;
+    opacity: 0;
+    clip-path: circle(52px at var(--lx, 50%) var(--ly, 50%));
+    transform: translate(4px, -2px);
+    transition: opacity .2s;
+}
+
+#home .pi-accent.is-distorted::after {
+    opacity: 1;
+}
+
+#home .pi-description {
+    font-size: clamp(12px, 1.15vw, 17px);
+    color: #aaa;
+    margin: 25px 0 0;
+}
+
+#home .pi-aside {
+    font-family: 'Caveat', cursive;
+    color: #999;
+    font-size: clamp(16px, 1.7vw, 25px);
+    margin: 12px 0 0;
+    min-height: 1.4em;
+}
+
+#home .pi-scroll {
+    position: absolute;
+    z-index: 4;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 48px;
+    border: 1px solid #ffffff44;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #080808;
+    color: var(--cream);
+    font: 24px 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background .25s, color .25s;
+}
+
+#home .pi-scroll:hover,
+#home .pi-scroll:focus-visible {
+    background: var(--red);
+    color: #080808;
+    outline: 2px solid var(--cream);
+    outline-offset: 4px;
+}
+
+#home .pi-footer {
+    position: absolute;
+    bottom: 4%;
+    left: 5%;
+    right: 5%;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #999;
+    font-size: 9px;
+    letter-spacing: .15em;
+    z-index: 3;
+}
+
+#home .pi-welcome,
+#home .pi-outro {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 18px;
+    background: #080808;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#home .pi-welcome>span,
+#home .pi-outro>span {
+    font-size: 11px;
+    letter-spacing: .25em;
+    color: var(--red);
+}
+
+#home .pi-welcome strong,
+#home .pi-outro strong {
+    font: 400 clamp(60px, 12vw, 180px)/.95 Anton, sans-serif;
+    letter-spacing: -.035em;
+    color: var(--cream);
+}
+
+#home .pi-welcome strong span {
+    color: var(--red);
+}
+
+#home .pi-welcome small {
+    font: 24px 'Caveat', cursive;
+    color: #aaa;
+}
+
+#home .pi-outro strong {
+    font-size: clamp(52px, 10vw, 150px);
+}
+
+@media(max-width:768px) {
+    #home .pi-title {
+        font-size: clamp(42px, 12vw, 82px)
+    }
+
+    #home .pi-frame {
+        inset: 13% 5% 10%
+    }
+
+    #home .pi-kicker {
+        letter-spacing: .13em;
+        margin-bottom: 20px
+    }
+
+    #home .pi-footer {
+        font-size: 8px;
+        letter-spacing: .05em
+    }
+
+    #home .pi-footer span:last-child {
+        display: none
+    }
+
+    #home .pi-scroll {
+        bottom: 12%
+    }
+}
+
+@media(max-height:520px) and (min-width:769px) {
+    #home .pi-title {
+        font-size: clamp(40px, 12vh, 90px)
+    }
+
+    #home .pi-kicker {
+        margin-bottom: 10px
+    }
+
+    #home .pi-description {
+        margin-top: 8px
+    }
+
+    #home .pi-aside {
+        margin-top: 4px
+    }
+
+    #home .pi-scroll {
+        bottom: 8%;
+        width: 36px;
+        height: 36px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #home .pi-hero * {
+        transition: none !important
+    }
+
+    #home .pi-accent::after {
+        display: none
+    }
+}
+/* HERO — DEFAULT VISIBLE STATE */
+
+#perfectHero .pi-content,
+#perfectHero .pi-kicker,
+#perfectHero .pi-description,
+#perfectHero .pi-aside,
+#perfectHero .pi-line,
+#perfectHero .pi-grid,
+#perfectHero .pi-glow,
+#perfectHero .pi-frame,
+#perfectHero .pi-scroll,
+#perfectHero .pi-footer {
+
+    opacity: 1;
+    visibility: visible;
+
+}
+/* ========================================
+   HERO — VISIBILITY RESET
+======================================== */
+
+.pi-home #perfectHero {
+    opacity: 1;
+    visibility: visible;
+}
+
+#perfectHero .pi-content,
+#perfectHero .pi-kicker,
+#perfectHero .pi-description,
+#perfectHero .pi-aside,
+#perfectHero .pi-grid,
+#perfectHero .pi-frame,
+#perfectHero .pi-glow,
+#perfectHero .pi-scroll,
+#perfectHero .pi-footer {
+    opacity: 1;
+    visibility: visible;
+}

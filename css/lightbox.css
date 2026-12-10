@@ -1,0 +1,1168 @@
+/* ========================================
+   CINEMATIC IMAGE LIGHTBOX
+======================================== */
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    place-items: center;
+    z-index: 99999;
+    visibility: hidden;
+    pointer-events: none;
+    isolation: isolate;
+}
+
+.image-lightbox.is-active {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 5, .65);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    opacity: 0;
+    z-index: 0;
+}
+
+.lightbox-stage {
+    position: relative;
+    width: min(88vw, 1200px);
+    height: min(76dvh, 720px);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.lightbox-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #101010;
+    border-radius: 16px;
+    box-shadow: 0 30px 100px rgba(0, 0, 0, .4);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.image-lightbox.is-active .lightbox-frame {
+    pointer-events: auto;
+}
+
+.lightbox-frame>img.lightbox-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 12px;
+    user-select: none;
+    -webkit-user-drag: none;
+    transform-origin: center;
+    transition: none;
+    backface-visibility: hidden;
+    will-change: transform;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: rgba(15, 15, 15, .65);
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 50%;
+    backdrop-filter: blur(12px);
+    cursor: pointer;
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+    transition: background .25s ease, border-color .25s ease;
+}
+
+.image-lightbox.is-active .lightbox-close {
+    pointer-events: auto;
+}
+
+.lightbox-close span {
+    position: absolute;
+    width: 18px;
+    height: 1.5px;
+    background: #fff;
+}
+
+.lightbox-close span:nth-child(1) {
+    transform: rotate(45deg);
+}
+
+.lightbox-close span:nth-child(2) {
+    transform: rotate(-45deg);
+}
+
+.lightbox-close:hover {
+    background: #ed101b;
+    border-color: #ed101b;
+}
+
+.lightbox-close:focus-visible,
+.graphic-card:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 5px;
+}
+
+.lightbox-footer {
+    position: absolute;
+    bottom: 4%;
+    left: 6%;
+    right: 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(255, 255, 255, .65);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.graphic-card {
+    cursor: zoom-in;
+}
+
+.graphic-card.is-previewing {
+    pointer-events: none;
+}
+
+.graphic-card.is-previewing img {
+    opacity: 0;
+}
+
+body.lightbox-open .graphic-card img {
+    transition: none;
+}
+
+body.lightbox-open .graphic-card:hover img {
+    transform: none;
+}
+
+@media (max-width: 900px) {
+    .lightbox-stage {
+        width: 92vw;
+        height: 68dvh;
+    }
+}
+
+@media (max-width: 600px) {
+    .lightbox-stage {
+        width: 94vw;
+        height: 60dvh;
+    }
+
+    .lightbox-frame {
+        border-radius: 10px;
+    }
+
+    .lightbox-frame>img.lightbox-image {
+        border-radius: 8px;
+    }
+
+    .lightbox-close {
+        width: 40px;
+        height: 40px;
+        top: 10px;
+        right: 10px;
+    }
+
+    .lightbox-footer {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lightbox-close {
+        transition: none;
+    }
+
+    .lightbox-image {
+        will-change: auto !important;
+    }
+}
+
+/* ========================================
+   PREMIUM PROJECT LIGHTBOX
+======================================== */
+
+.lightbox-stage {
+    width: min(92vw, 1400px);
+    height: min(84dvh, 800px);
+}
+
+
+/* MAIN MODAL */
+
+.lightbox-frame {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: clamp(30px, 4vw, 80px);
+
+    padding: clamp(25px, 3vw, 60px);
+
+    background: #111;
+
+    border: 1px solid #ffffff12;
+
+    border-radius: 24px;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ========================================
+   LEFT SIDE IMAGE
+======================================== */
+
+.lightbox-media {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-media>img.lightbox-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    object-fit: contain;
+    object-position: center;
+
+    border-radius: 12px;
+
+    user-select: none;
+    -webkit-user-drag: none;
+
+    transition: none;
+
+    backface-visibility: hidden;
+
+    transform-origin: center;
+}
+
+
+/* ========================================
+   RIGHT SIDE CONTENT
+======================================== */
+
+.lightbox-details {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+    min-width: 0;
+    min-height: 0;
+
+    max-height: 100%;
+
+    overflow-y: auto;
+
+    padding: 25px 20px 25px 0;
+
+    color: #fff;
+
+    text-align: left;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #444 transparent;
+}
+
+
+/* CATEGORY */
+
+.project-category {
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    color: #ed101b;
+
+    text-transform: uppercase;
+
+    margin-bottom: 22px;
+}
+
+
+/* PROJECT TITLE */
+
+.project-title {
+    font-family: 'Anton', sans-serif;
+
+    font-size: clamp(36px, 4.5vw, 80px);
+
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    letter-spacing: -1px;
+
+    text-transform: uppercase;
+
+    color: #f5f5f5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* RED DIVIDER */
+
+.project-line {
+    width: 65px;
+
+    height: 3px;
+
+    flex-shrink: 0;
+
+    background: #ed101b;
+
+    margin: 30px 0;
+}
+
+
+/* DESCRIPTION */
+
+.project-description {
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: clamp(14px, 1.1vw, 18px);
+
+    line-height: 1.85;
+
+    font-weight: 400;
+
+    color: #a6a6a6;
+
+    max-width: 500px;
+}
+
+
+/* ========================================
+   PROJECT METADATA
+======================================== */
+
+.project-meta {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 25px;
+
+    width: 100%;
+
+    padding-top: 28px;
+
+    margin-top: 35px;
+
+    border-top: 1px solid #ffffff18;
+}
+
+.project-meta span {
+    display: block;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #777;
+
+    margin-bottom: 10px;
+}
+
+.project-meta h4 {
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    color: #eee;
+}
+
+
+/* ========================================
+   PROJECT TAGS
+======================================== */
+
+.project-tags {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 30px;
+}
+
+.project-tags span {
+    padding: 9px 16px;
+
+    border: 1px solid #ffffff25;
+
+    border-radius: 50px;
+
+    font-size: 11px;
+
+    color: #aaa;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* CLOSE BUTTON */
+
+.lightbox-close {
+    top: 20px;
+    right: 20px;
+
+    z-index: 20;
+}
+
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .lightbox-frame {
+        gap: 25px;
+
+        padding: 30px;
+    }
+
+    .project-title {
+        font-size: clamp(32px, 5vw, 55px);
+    }
+
+    .project-description {
+        font-size: 14px;
+    }
+
+    .project-meta {
+        gap: 15px;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 650px) {
+
+    .lightbox-stage {
+        width: 94vw;
+
+        height: 86dvh;
+    }
+
+    .lightbox-frame {
+        grid-template-columns: 1fr;
+
+        grid-template-rows: 42% minmax(0, 1fr);
+
+        gap: 20px;
+
+        padding: 50px 20px 20px;
+
+        border-radius: 16px;
+    }
+
+    .lightbox-media {
+        height: 100%;
+    }
+
+    .lightbox-details {
+        justify-content: flex-start;
+
+        padding: 0 5px 15px;
+    }
+
+    .project-category {
+        font-size: 9px;
+
+        margin-bottom: 12px;
+    }
+
+    .project-title {
+        font-size: 36px;
+    }
+
+    .project-line {
+        margin: 16px 0;
+    }
+
+    .project-description {
+        font-size: 13px;
+
+        line-height: 1.7;
+    }
+
+    .project-meta {
+        margin-top: 20px;
+
+        padding-top: 20px;
+    }
+
+    .project-meta h4 {
+        font-size: 13px;
+    }
+
+    .project-tags {
+        margin-top: 20px;
+    }
+
+    .project-tags span {
+        font-size: 10px;
+
+        padding: 7px 12px;
+    }
+
+    .lightbox-close {
+        top: 10px;
+
+        right: 10px;
+    }
+
+    .lightbox-footer {
+        bottom: 2%;
+    }
+
+}
+
+
+/* =========================================
+   PREMIUM PROJECT LIGHTBOX
+========================================= */
+
+#imageLightbox {
+
+    --lb-red: #ed101b;
+    --lb-cream: #e8e4da;
+    --lb-black: #101010;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000000;
+
+}
+
+
+/* =========================================
+   PROJECT FRAME
+========================================= */
+
+#imageLightbox .lightbox-frame {
+
+    width: min(90vw, 1500px);
+
+    max-height: 90dvh;
+
+    border: 1px solid rgba(232, 228, 218, 0.12);
+
+    background: var(--lb-black);
+
+    color: var(--lb-cream);
+
+}
+
+
+/* =========================================
+   MEDIA PREVIEW
+========================================= */
+
+#imageLightbox .lightbox-media {
+
+    position: relative;
+
+    min-width: 0;
+
+    min-height: 0;
+
+    overflow: visible;
+
+    background: #080808;
+
+}
+
+
+#imageLightbox .lightbox-media.is-zoomed {
+
+    overflow: hidden;
+
+}
+
+
+#imageLightbox .lightbox-image {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+
+    cursor: zoom-in;
+
+}
+
+
+#imageLightbox .is-zoomed .lightbox-image {
+
+    cursor: zoom-out;
+
+}
+
+
+/* =========================================
+   PROJECT DETAILS
+========================================= */
+
+#imageLightbox .lightbox-details {
+
+    min-height: 0;
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    padding: 35px;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #555 transparent;
+
+}
+
+
+#imageLightbox .project-category {
+
+    color: var(--lb-red);
+
+    font-family: "DM Sans", sans-serif;
+
+    font-size: 11px;
+
+    letter-spacing: 0.13em;
+
+    text-transform: uppercase;
+
+}
+
+
+#imageLightbox .project-title {
+
+    margin: 18px 0;
+
+    font-family: "Anton", sans-serif;
+
+    font-weight: 400;
+
+    font-size: clamp(32px, 4vw, 68px);
+
+    line-height: 1.02;
+
+    letter-spacing: -0.015em;
+
+    overflow-wrap: anywhere;
+
+    text-transform: uppercase;
+
+}
+
+
+#imageLightbox .project-description {
+
+    color: #aaa;
+
+    font-family: "DM Sans", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================
+   PROJECT TAGS
+========================================= */
+
+#imageLightbox .project-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 20px;
+
+}
+
+
+#imageLightbox .project-tags span {
+
+    padding: 7px 12px;
+
+    border: 1px solid #444;
+
+    border-radius: 30px;
+
+    color: #bbb;
+
+    font-size: 11px;
+
+    transition:
+
+        background 0.3s ease,
+
+        color 0.3s ease,
+
+        border-color 0.3s ease;
+
+}
+
+
+#imageLightbox .project-tags span:hover {
+
+    background: var(--lb-cream);
+
+    color: var(--lb-black);
+
+    border-color: var(--lb-cream);
+
+}
+
+
+/* =========================================
+   ADDITIONAL PROJECT METADATA
+========================================= */
+
+.lb-project-meta {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 24px;
+
+    margin-top: 25px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid #333;
+
+}
+
+
+.lb-meta-item span {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #888;
+
+    font-size: 10px;
+
+    letter-spacing: 0.12em;
+
+}
+
+
+.lb-meta-item p {
+
+    margin: 0;
+
+    color: #e8e4da;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+}
+
+
+.lb-meta-item[hidden],
+.lb-project-meta[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* =========================================
+   BOTTOM CONTROLS
+========================================= */
+
+.lb-project-controls {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 12px 0;
+
+    box-sizing: border-box;
+
+}
+
+
+.lb-project-navigation,
+.lb-zoom-controls {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.lb-control {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    padding: 0;
+
+    border: 1px solid #444;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: #e8e4da;
+
+    font-size: 21px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+
+        background 0.3s ease,
+
+        color 0.3s ease,
+
+        border-color 0.3s ease,
+
+        transform 0.3s ease;
+
+}
+
+
+.lb-control:not(:disabled):hover {
+
+    background: #ed101b;
+
+    border-color: #ed101b;
+
+    color: #fff;
+
+    transform: scale(1.08);
+
+}
+
+
+.lb-control:disabled {
+
+    opacity: 0.3;
+
+    cursor: default;
+
+}
+
+
+.lb-control:focus-visible,
+.lb-zoom-value:focus-visible {
+
+    outline: 2px solid #e8e4da;
+
+    outline-offset: 4px;
+
+}
+
+
+/* =========================================
+   COUNTER
+========================================= */
+
+.lb-project-counter {
+
+    min-width: 60px;
+
+    color: #e8e4da;
+
+    font-family: "DM Sans", sans-serif;
+
+    font-size: 12px;
+
+    font-variant-numeric: tabular-nums;
+
+    text-align: center;
+
+    letter-spacing: 0.05em;
+
+}
+
+
+/* =========================================
+   ZOOM VALUE
+========================================= */
+
+.lb-zoom-value {
+
+    min-width: 55px;
+
+    padding: 8px 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: #aaa;
+
+    font-size: 12px;
+
+    font-variant-numeric: tabular-nums;
+
+    cursor: pointer;
+
+}
+
+
+.lb-zoom-value:hover {
+
+    color: #e8e4da;
+
+}
+
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+#imageLightbox .lightbox-close {
+
+    z-index: 20;
+
+    cursor: pointer;
+
+    transition:
+
+        color 0.3s ease,
+
+        background 0.3s ease;
+
+}
+
+
+#imageLightbox .lightbox-close:hover {
+
+    color: #ed101b;
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    #imageLightbox .lightbox-frame {
+
+        display: flex;
+
+        flex-direction: column;
+
+        width: 94vw;
+
+        max-height: 92dvh;
+
+    }
+
+
+    #imageLightbox .lightbox-media {
+
+        flex: 0 0 auto;
+
+        height: 37dvh;
+
+        max-height: 37dvh;
+
+    }
+
+
+    #imageLightbox .lightbox-details {
+
+        flex: 1 1 auto;
+
+        min-height: 0;
+
+        padding: 20px;
+
+    }
+
+
+    #imageLightbox .project-title {
+
+        font-size: 38px;
+
+        margin: 12px 0;
+
+    }
+
+
+    #imageLightbox .project-description {
+
+        font-size: 13px;
+
+    }
+
+
+    .lb-project-meta {
+
+        gap: 15px;
+
+        margin-top: 18px;
+
+        padding-top: 18px;
+
+    }
+
+
+    .lb-project-controls {
+
+        justify-content: space-between;
+
+        gap: 8px;
+
+        padding: 8px;
+
+    }
+
+
+    .lb-project-navigation,
+    .lb-zoom-controls {
+
+        gap: 6px;
+
+    }
+
+
+    .lb-control {
+
+        width: 44px;
+
+        height: 44px;
+
+        font-size: 18px;
+
+    }
+
+
+    .lb-project-counter {
+
+        min-width: 48px;
+
+        font-size: 11px;
+
+    }
+
+
+    .lb-zoom-value {
+
+        min-width: 43px;
+
+        font-size: 11px;
+
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    #imageLightbox * {
+
+        transition: none !important;
+
+    }
+
+}

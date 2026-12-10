@@ -1,0 +1,243 @@
+/* ========================================
+   GLOBAL DESIGN SYSTEM
+======================================== */
+
+:root {
+
+    /* Colours */
+
+    --color-black: #080808;
+    --color-red: #ed101b;
+    --color-cream: #e8e4da;
+    --color-white: #ffffff;
+
+    --color-text-muted: #999999;
+    --color-border: #ffffff20;
+
+
+    /* Typography */
+
+    --font-heading: "Anton", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-handwriting: "Caveat", cursive;
+
+
+    /* Layout */
+
+    --container-width: 90%;
+    --container-max: 1600px;
+
+    --viewport-height: 100vh;
+
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+
+}
+
+
+@supports (height: 100svh) {
+
+    :root {
+
+        --viewport-height: 100svh;
+
+    }
+
+}
+
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+*,
+*::before,
+*::after {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: auto;
+
+    scrollbar-gutter: stable;
+
+    -webkit-text-size-adjust: 100%;
+
+}
+
+
+body {
+
+    background: var(--color-black);
+
+    color: var(--color-white);
+
+    font-family: var(--font-body);
+
+    overflow-x: clip;
+
+    min-width: 0;
+
+}
+
+
+/* ========================================
+   GLOBAL INTERACTION
+======================================== */
+
+button,
+input,
+textarea,
+select {
+
+    font: inherit;
+
+}
+
+button,
+a {
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+button:focus-visible,
+a:focus-visible {
+
+    outline: 2px solid currentColor;
+
+    outline-offset: 4px;
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* ========================================
+   TABLET DESIGN SYSTEM
+======================================== */
+
+@media (max-width: 1023px) {
+
+    :root {
+
+        --container-width: 92%;
+
+    }
+
+    html {
+
+        scrollbar-gutter: auto;
+
+    }
+
+    main {
+
+        width: 100%;
+
+        min-width: 0;
+
+    }
+
+}
+
+
+/* ========================================
+   MOBILE DESIGN SYSTEM
+======================================== */
+
+@media (max-width: 767px) {
+
+    :root {
+
+        --container-width: 92%;
+
+    }
+
+    body {
+
+        overflow-wrap: break-word;
+
+    }
+
+    input,
+    textarea,
+    select {
+
+        font-size: 16px;
+
+    }
+
+}
+
+
+/* ========================================
+   TOUCH DEVICE SUPPORT
+======================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    body,
+    button,
+    a {
+
+        cursor: auto;
+
+    }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+/* ========================================
+   LOCAL FONT OPTIMIZATION
+======================================== */
+
+@font-face {
+    font-family: 'Anton';
+    src: url('../assets/fonts/anton.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../assets/fonts/dm-sans.woff2') format('woff2');
+    font-weight: 100 1000;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Caveat';
+    src: url('../assets/fonts/caveat.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}

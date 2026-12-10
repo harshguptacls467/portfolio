@@ -1,0 +1,804 @@
+/* ========================================
+   CINEMATIC UI/UX JOURNEY
+======================================== */
+
+.ux-journey {
+    position: relative;
+    width: 100%;
+    background: #ed101b;
+}
+
+.journey-stage {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
+/* INTRODUCTION */
+
+.journey-intro {
+    position: absolute;
+    inset: 0;
+    padding: 4% 5%;
+    color: #080808;
+    z-index: 1;
+}
+
+.journey-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.journey-intro-content {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 5vw;
+    margin-top: 7vh;
+}
+
+.journey-intro-content h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(100px, 26vw, 500px);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+}
+
+.journey-intro-text h3 {
+    font-size: clamp(24px, 3vw, 50px);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.journey-intro-text p {
+    font-size: clamp(17px, 2vw, 32px);
+    line-height: 1.35;
+    letter-spacing: -0.03em;
+    max-width: 550px;
+}
+
+.journey-scroll {
+    position: absolute;
+    bottom: 5%;
+    left: 5%;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+
+/* ORGANIC LIQUID TRANSITION */
+
+.journey-liquid {
+    position: absolute;
+    left: 50%;
+    bottom: -15%;
+    width: clamp(220px, 26vw, 420px);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    transform-origin: center center;
+    z-index: 2;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.journey-liquid svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.liquid-number {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(45px, 6vw, 90px);
+    color: #f5f5f5;
+}
+
+
+/* ========================================
+   TNP PLAYGROUND
+======================================== */
+
+.tnp-playground {
+    position: absolute;
+    inset: 0;
+    background: #080808;
+    color: #f5f5f5;
+    overflow: hidden;
+    z-index: 3;
+    visibility: hidden;
+    opacity: 0;
+}
+
+.playground-top,
+.playground-bottom {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aaa;
+    z-index: 6;
+}
+
+.playground-top {
+    top: 4%;
+}
+
+.playground-bottom {
+    bottom: 4%;
+}
+
+
+/* FLOATING APP SCREENS */
+
+.tnp-screen {
+    position: absolute;
+    width: clamp(110px, 14vw, 260px);
+    aspect-ratio: 9 / 19;
+    z-index: 2;
+    will-change: transform;
+}
+
+.tnp-screen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 20px;
+    filter: drop-shadow(0 20px 40px #0008);
+
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Screen 5 — Larger */
+.screen-5 {
+    width: clamp(180px, 22vw, 380px);
+    bottom: 15%;
+    right: 78%;
+    transform: rotate(12deg);
+}
+
+/* Screen 6 — Smaller */
+.screen-6 {
+    width: clamp(80px, 10vw, 160px);
+    bottom: -12%;
+    right: -3%;
+    transform: rotate(-15deg);
+}
+
+.tnp-screen:hover {
+    z-index: 5;
+}
+
+.tnp-screen:hover img {
+    transform: scale(1.08);
+}
+
+
+/* SCATTERED POSITIONS */
+
+.screen-1 {
+    top: 9%;
+    left: 5%;
+    transform: rotate(-15deg);
+}
+
+.screen-2 {
+    top: -12%;
+    left: 28%;
+    transform: rotate(12deg);
+}
+
+.screen-3 {
+    top: 7%;
+    right: 7%;
+    transform: rotate(36deg);
+}
+
+.screen-4 {
+    bottom: -18%;
+    left: 18%;
+    transform: rotate(-10deg);
+}
+
+.screen-5 {
+    bottom: -15%;
+    right: 18%;
+    transform: rotate(12deg);
+}
+
+.screen-6 {
+    bottom: -12%;
+    right: -3%;
+    transform: rotate(-15deg);
+}
+
+
+/* CENTRAL TYPOGRAPHY */
+
+.tnp-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(60%, 900px);
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.tnp-eyebrow {
+    display: block;
+    color: #ed101b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.tnp-center h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(70px, 12vw, 220px);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-shadow: 0 8px 40px #080808;
+}
+
+.tnp-center p {
+    font-size: clamp(13px, 1.3vw, 20px);
+    color: #aaa;
+    margin-top: 25px;
+}
+
+.tnp-case-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 30px;
+    padding: 8px 8px 8px 22px;
+    margin-top: 25px;
+    border: 1px solid #ffffff50;
+    border-radius: 100px;
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    pointer-events: auto;
+    transition: background 0.4s;
+}
+
+.tnp-case-link span {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    background: #ed101b;
+    color: #080808;
+    border-radius: 50%;
+    font-size: 24px;
+}
+
+.tnp-case-link:hover {
+    background: #ed101b;
+}
+
+
+/* FLOATING WORDS */
+
+.playground-word {
+    position: absolute;
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(14px, 2vw, 32px);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.word-1 {
+    top: 16%;
+    left: 23%;
+    color: #ed101b;
+    transform: rotate(-8deg);
+}
+
+.word-2 {
+    top: 43%;
+    right: 5%;
+    transform: rotate(8deg);
+}
+
+.word-3 {
+    bottom: 12%;
+    left: 4%;
+    color: #ed101b;
+    transform: rotate(-5deg);
+}
+
+.word-4 {
+    top: 10%;
+    right: 25%;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .journey-intro {
+        padding: 8% 6%;
+    }
+
+    .journey-intro-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-top: 10vh;
+    }
+
+    .journey-intro-content h2 {
+        font-size: 30vw;
+    }
+
+    .journey-top,
+    .playground-top,
+    .playground-bottom {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .tnp-center {
+        width: 85%;
+    }
+
+    .tnp-center h2 {
+        font-size: 21vw;
+    }
+
+    .tnp-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .tnp-screen {
+        width: 29vw;
+    }
+
+    .screen-1 {
+        top: 8%;
+        left: -5%;
+    }
+
+    .screen-2 {
+        top: -10%;
+        left: 35%;
+    }
+
+    .screen-3 {
+        top: 10%;
+        right: -5%;
+    }
+
+    .screen-4 {
+        bottom: 0;
+        left: 0;
+    }
+
+    .screen-5 {
+        bottom: -8%;
+        right: 5%;
+    }
+
+    .screen-6,
+    .word-4 {
+        display: none;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .journey-stage {
+        height: auto;
+    }
+
+    .journey-intro,
+    .tnp-playground {
+        position: relative;
+        min-height: 100svh;
+    }
+
+    .tnp-playground {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .journey-liquid {
+        display: none;
+    }
+
+    .tnp-screen img {
+        transition: none;
+    }
+
+}
+
+/* ========================================
+   ROZGARPASS — REVERSE COLOR JOURNEY
+======================================== */
+
+.rozgar-journey {
+    background: #080808;
+}
+
+
+/* BLACK INTRODUCTION */
+
+.rozgar-journey .journey-intro {
+    color: #f5f5f5;
+}
+
+.rozgar-journey .journey-intro-content h2 {
+    color: #f5f5f5;
+    font-size: clamp(150px, 32vw, 550px);
+}
+
+.rozgar-journey .journey-intro-text h3 span {
+    display: block;
+    color: #ed101b;
+}
+
+.rozgar-journey .journey-intro-text p {
+    color: #aaa;
+}
+
+.rozgar-journey .liquid-number {
+    color: #080808;
+}
+
+
+/* ========================================
+   RED PLAYGROUND
+======================================== */
+
+.rozgar-playground {
+    background: #ed101b;
+    color: #080808;
+}
+
+.rozgar-playground .playground-top,
+.rozgar-playground .playground-bottom {
+    color: #080808;
+    font-weight: 600;
+}
+
+
+/* CENTRAL TYPOGRAPHY */
+
+.rozgar-playground .tnp-center h2 {
+    color: #080808;
+    font-size: clamp(65px, 11vw, 200px);
+    text-shadow: none;
+}
+
+.rozgar-playground .tnp-center h2 span {
+    color: #f5f5f5;
+}
+
+.rozgar-playground .tnp-eyebrow {
+    color: #080808;
+}
+
+.rozgar-playground .tnp-center p {
+    color: #080808;
+    font-weight: 500;
+}
+
+
+/* CASE STUDY BUTTON */
+
+.rozgar-playground .tnp-case-link {
+    background: #080808;
+    color: #f5f5f5;
+    border-color: #080808;
+}
+
+.rozgar-playground .tnp-case-link span {
+    background: #f5f5f5;
+    color: #080808;
+}
+
+.rozgar-playground .tnp-case-link:hover {
+    background: #f5f5f5;
+    color: #080808;
+}
+
+.rozgar-playground .tnp-case-link:hover span {
+    background: #080808;
+    color: #f5f5f5;
+}
+
+
+/* ========================================
+   UNIQUE SCREEN POSITIONS
+======================================== */
+
+.rozgar-playground .screen-1 {
+    width: clamp(140px, 17vw, 300px);
+    top: 8%;
+    left: 3%;
+    transform: rotate(-17deg);
+}
+
+.rozgar-playground .screen-2 {
+    width: clamp(110px, 13vw, 240px);
+    top: -22%;
+    left: 30%;
+    transform: rotate(13deg);
+}
+
+.rozgar-playground .screen-3 {
+    width: clamp(140px, 17vw, 300px);
+    top: 5%;
+    right: 4%;
+    transform: rotate(16deg);
+}
+
+.rozgar-playground .screen-4 {
+    width: clamp(120px, 15vw, 270px);
+    bottom: -18%;
+    left: 15%;
+    transform: rotate(-13deg);
+}
+
+.rozgar-playground .screen-5 {
+    width: clamp(180px, 22vw, 380px);
+    bottom: -25%;
+    right: 20%;
+    transform: rotate(15deg);
+}
+
+.rozgar-playground .screen-6 {
+    width: clamp(80px, 10vw, 160px);
+    bottom: -5%;
+    right: -2%;
+    transform: rotate(-10deg);
+}
+
+.rozgar-playground .tnp-screen img {
+    filter: drop-shadow(0 25px 35px #08080860);
+}
+
+
+/* ========================================
+   FLOATING WORDS
+======================================== */
+
+.rozgar-playground .word-1 {
+    color: #f5f5f5;
+    top: 20%;
+    left: 24%;
+}
+
+.rozgar-playground .word-2 {
+    color: #080808;
+    top: 55%;
+    right: 5%;
+}
+
+.rozgar-playground .word-3 {
+    color: #080808;
+    bottom: 22%;
+    left: 3%;
+}
+
+.rozgar-playground .word-4 {
+    color: #f5f5f5;
+    top: 8%;
+    right: 23%;
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 650px) {
+
+    .rozgar-journey .journey-intro-content h2 {
+        font-size: 48vw;
+    }
+
+    .rozgar-playground .tnp-center h2 {
+        font-size: 17vw;
+    }
+
+    .rozgar-playground .screen-1 {
+        width: 30vw;
+        left: -6%;
+    }
+
+    .rozgar-playground .screen-2 {
+        width: 26vw;
+        top: -10%;
+    }
+
+    .rozgar-playground .screen-3 {
+        width: 30vw;
+        right: -6%;
+    }
+
+    .rozgar-playground .screen-4 {
+        width: 29vw;
+        bottom: -5%;
+        left: -4%;
+    }
+
+    .rozgar-playground .screen-5 {
+        width: 40vw;
+        bottom: -10%;
+        right: 0;
+    }
+
+    .rozgar-playground .screen-6 {
+        display: none;
+    }
+
+}
+
+.tnp-screen {
+    transform-origin: center center;
+    will-change: transform, opacity;
+}
+
+.tnp-screen:nth-of-type(1) {
+    z-index: 2;
+}
+
+.tnp-screen:nth-of-type(2) {
+    z-index: 3;
+}
+
+.tnp-screen:nth-of-type(3) {
+    z-index: 4;
+}
+
+/* =========================================
+   STATIC REDUCED-MOTION JOURNEY
+========================================= */
+
+.ux-journey.ux-static .journey-stage {
+
+    position: relative !important;
+
+    height: auto !important;
+
+    min-height: 100svh;
+
+}
+
+.ux-journey.ux-static .journey-intro,
+.ux-journey.ux-static .journey-liquid {
+
+    display: none;
+
+}
+
+.ux-journey.ux-static .tnp-playground {
+
+    position: relative !important;
+
+    min-height: 100svh;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+
+}
+
+
+/* CASE STUDY CLICK FIX */
+
+.ux-journey .journey-liquid {
+    pointer-events: none !important;
+}
+
+.ux-journey .tnp-screen {
+    pointer-events: none !important;
+}
+
+.ux-journey .playground-word {
+    pointer-events: none !important;
+}
+
+.ux-journey .tnp-center {
+    position: relative;
+    z-index: 100 !important;
+    pointer-events: auto !important;
+}
+
+.ux-journey .tnp-case-link {
+    position: relative;
+    z-index: 101 !important;
+    pointer-events: auto !important;
+    cursor: pointer;
+}
+
+/* ========================================
+   UI/UX JOURNEY — SAFE SECTION TRANSITION
+======================================== */
+
+.ux-journey {
+
+    position: relative;
+
+    background: #080808;
+
+}
+
+.ux-journey .journey-stage {
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    background: #080808;
+
+}
+
+.ux-journey .tnp-playground {
+
+    will-change: clip-path;
+
+}
+/* ========================================
+   TNP & ROZGARPASS — INTRO COLOR FIX
+======================================== */
+
+/* TNP — RED INTRODUCTION */
+
+#ui-ux {
+    background: #ed101b;
+}
+
+#ui-ux .journey-intro {
+    background: #ed101b;
+    color: #080808;
+}
+
+#ui-ux .journey-intro-content h2,
+#ui-ux .journey-intro-text,
+#ui-ux .journey-top,
+#ui-ux .journey-scroll {
+    color: #080808;
+}
+
+
+/* ROZGARPASS — BLACK INTRODUCTION */
+
+#rozgarpass {
+    background: #080808;
+}
+
+#rozgarpass .journey-intro {
+    background: #080808;
+    color: #f5f5f5;
+}
+
+#rozgarpass .journey-intro-content h2 {
+    color: #f5f5f5;
+}
