@@ -2,7 +2,15 @@
 // DIGITAL LAB — PROJECT DATABASE
 // ========================================
 
+// ========================================
+// DIGITAL LAB — PROJECT DATABASE
+// ========================================
+
 const labProjects = [
+
+    // ====================================
+    // PERSONAL PORTFOLIO
+    // ====================================
 
     {
         title: "PERSONAL PORTFOLIO.",
@@ -63,70 +71,6 @@ const labProjects = [
 
 
     // ====================================
-    // MEDIRUSH
-    // ====================================
-
-    {
-        title: "MEDIRUSH.",
-
-        titleLines: [
-            "MEDI",
-            "RUSH."
-        ],
-
-        category: "HEALTHCARE EXPERIENCE",
-
-        description:
-            "A healthcare-focused digital project exploring clear interfaces, accessible information and responsive design.",
-
-        // IMAGE FILENAMES UNCHANGED
-
-        desktop:
-            "assets/images/digital-lab/tea-desktop.webp",
-
-        mobile:
-            "assets/images/digital-lab/tea-mobile.webp",
-
-        domain: "medirush",
-
-        url: "https://medirush-mu.vercel.app/",
-
-        symbol: "✚",
-
-        accent: "#164fce",
-
-        foreground: "#ffffff",
-
-        background: "#102344",
-
-        font: "DM Sans",
-
-        fontFamily: "'DM Sans', sans-serif",
-
-        colors: [
-            "#164fce",
-            "#071b38",
-            "#e8f4ff"
-        ],
-
-        tech: [
-            "HTML",
-            "CSS",
-            "RESPONSIVE DESIGN"
-        ],
-
-        code: `.healthcare-layout {
-    display: grid;
-    gap: 24px;
-    grid-template-columns:
-        repeat(auto-fit,
-            minmax(240px, 1fr));
-}`
-
-    },
-
-
-    // ====================================
     // RENTNEAR
     // ====================================
 
@@ -142,8 +86,6 @@ const labProjects = [
 
         description:
             "A rental-focused digital experience exploring intuitive browsing, organised information and user-friendly interfaces.",
-
-        // IMAGE FILENAMES UNCHANGED
 
         desktop:
             "assets/images/digital-lab/themepark-desktop.webp",
